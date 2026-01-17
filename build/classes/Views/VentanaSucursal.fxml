@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ChoiceBox?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.AnchorPane?>
+
+
+<AnchorPane id="AnchorPane" prefHeight="494.0" prefWidth="448.0" xmlns:fx="http://javafx.com/fxml/1" xmlns="http://javafx.com/javafx/25" fx:controller="Controllers.VentanaSucursalController">
+   <children>
+      <Button layoutX="40.0" layoutY="440.0" mnemonicParsing="false" prefHeight="40.0" prefWidth="90.0" text="Cancelar" />
+      <Button layoutX="326.0" layoutY="440.0" mnemonicParsing="false" prefHeight="40.0" prefWidth="90.0" text="Guardar" />
+      <Label layoutX="159.0" layoutY="144.0" prefHeight="26.0" prefWidth="71.0" text="Ubicacion" />
+      <TextField layoutX="85.0" layoutY="170.0" prefHeight="26.0" prefWidth="218.0" />
+      <Label layoutX="127.0" layoutY="206.0" prefHeight="26.0" prefWidth="136.0" text="Ciudad o zona del lugar" />
+      <TextField layoutX="85.0" layoutY="232.0" prefHeight="26.0" prefWidth="218.0" />
+      <Label layoutX="166.0" layoutY="270.0" prefHeight="26.0" prefWidth="58.0" text="Telefono" />
+      <TextField layoutX="85.0" layoutY="296.0" prefHeight="26.0" prefWidth="218.0" />
+      <ChoiceBox layoutX="9.0" layoutY="363.0" prefHeight="26.0" prefWidth="129.0" />
+      <ChoiceBox layoutX="156.0" layoutY="363.0" prefHeight="26.0" prefWidth="136.0" />
+      <ChoiceBox layoutX="303.0" layoutY="363.0" prefHeight="26.0" prefWidth="136.0" />
+      <Label layoutX="9.0" layoutY="336.0" prefHeight="26.0" prefWidth="136.0" text="Horario Dias de semana" />
+      <Label layoutX="156.0" layoutY="336.0" prefHeight="26.0" prefWidth="136.0" text="Horario Fines de semana" />
+      <Label layoutX="311.0" layoutY="336.0" prefHeight="26.0" prefWidth="98.0" text="Horario Feriados" />
+      <ChoiceBox layoutX="124.0" layoutY="101.0" prefHeight="26.0" prefWidth="136.0" />
+      <Label layoutX="147.0" layoutY="75.0" prefHeight="26.0" prefWidth="90.0" text="Marca del lugar" />
+      <Button layoutX="156.0" layoutY="442.0" mnemonicParsing="false" prefHeight="34.0" prefWidth="147.0" text="Agregar nuevo horario" />
+      <Label layoutX="176.0" layoutY="14.0" prefHeight="26.0" prefWidth="31.0" text="ID" />
+      <TextField layoutX="86.0" layoutY="40.0" prefHeight="26.0" prefWidth="218.0" />
+   </children>
+</AnchorPane>

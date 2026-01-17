@@ -1,0 +1,12 @@
+{
+  "Cienfuegos - 21": {
+    "numeroTiros": 21,
+    "marcaFabricadora": "CIENFUEGOS",
+    "nombre": "asd",
+    "id": "21",
+    "tipoPirotecnia": "TORTAS",
+    "puntuacionCalidad": 23.0,
+    "imgURL": "wewe",
+    "ClaseAbstracta": "Models.Torta"
+  }
+}
