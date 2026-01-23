@@ -51,7 +51,7 @@ public class GestionarPirotecniaController implements Initializable {
     private ManipuladorArchivoJson<Pirotecnia> archivoPirotecnia;
     private SistemaPirotecnia sistemaPirotecnia;
     private Parent rootAnterior;
-    private Scene escena;
+    private Scene escenaPrincipal;
     
     @Override
     public void initialize(URL url, ResourceBundle rb) {
@@ -147,14 +147,13 @@ public class GestionarPirotecniaController implements Initializable {
         
         this.listaPirotecnia.getItems().setAll(this.sistemaPirotecnia.getListaPirotecnia());
     }
-    
 
-    public Parent getRootAnterior() {
-        return rootAnterior;
+    public Scene getEscenaPrincipal() {
+        return escenaPrincipal;
     }
 
-    public void setRootAnterior(Parent rootAnterior) {
-        this.rootAnterior = rootAnterior;
+    public void setEscenaPrincipal(Scene escenaPrincipal) {
+        this.escenaPrincipal = escenaPrincipal;
     }
 
     public ManipuladorArchivoJson<Pirotecnia> getArchivoPirotecnia() {
@@ -174,11 +173,11 @@ public class GestionarPirotecniaController implements Initializable {
     }
 
     public Scene getEscena() {
-        return escena;
+        return escenaPrincipal;
     }
 
     public void setEscena(Scene escena) {
-        this.escena = escena;
+        this.escenaPrincipal = escena;
     }
     
 }

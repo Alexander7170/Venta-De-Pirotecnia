@@ -11,6 +11,7 @@ import Controllers.VentanaPrincipalController;
 import Models.Enums.EErroresExteriores;
 import Models.Enums.EEscenasUrl;
 import Models.Sistemas;
+import Models.Vista;
 import javafx.application.Application;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Parent;
@@ -26,14 +27,13 @@ public class CompraVentaPirotecnia extends Application{
 
     @Override
     public void start(Stage stage) throws Exception {
-        FXMLLoader loader = UtilLoader.getLoader(EEscenasUrl.VENTANA_PRINCIPAL.getUrl(), this.getClass());
-        Parent root = loader.load();
-        UtilEscenaPrincipal.setEscenaPrincipal(new Scene(root));
-        VentanaPrincipalController controlador = loader.getController();
+        Vista vistaPrincipal = new Vista(EEscenasUrl.VENTANA_PRINCIPAL, this.getClass());
         try {
             Sistemas sistemas = new Sistemas();
-            controlador.setSistemas(sistemas);
-            stage.setScene(UtilEscenaPrincipal.getEscenaPrincipal());
+            VentanaPrincipalController controladorPrincipal = vistaPrincipal.getControlador();
+            controladorPrincipal.setSistemas(sistemas);
+            controladorPrincipal.setVistaPrincipal(vistaPrincipal);
+            stage.setScene(vistaPrincipal.getEscena());
             stage.show();
         } catch (RuntimeException e) {
             System.out.println(e.getMessage());

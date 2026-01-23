@@ -44,6 +44,9 @@ public abstract class SistemaBase<T extends Identificable & SerializableJson> {
         verificarValorExisteEnSistema(valorAEliminar);
         mapa.remove(valorAEliminar.getIdentificador());
     }
+    public void guardarCambios(){
+        this.archivoDeSistema.guardarJson(mapa);
+    }
     
     // HELPERS
     

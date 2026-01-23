@@ -4,9 +4,6 @@
  */
 package Models;
 
-import Models.Enums.ETipoItem;
-import Models.Interfaces.Identificable;
-import Persistencia.ManipuladorArchivoJson;
 
 /**
  *
