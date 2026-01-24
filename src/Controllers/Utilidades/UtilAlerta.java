@@ -5,11 +5,7 @@
 package Controllers.Utilidades;
 
 import Models.Enums.EErroresExteriores;
-import static Models.Enums.EErroresExteriores.BUG;
-import static Models.Enums.EErroresExteriores.CAMPO_CON_CARACTERES;
-import static Models.Enums.EErroresExteriores.CAMPO_INCOMPLETO;
-import static Models.Enums.EErroresExteriores.NO_SELECCIONO_ITEM;
-import static Models.Enums.EErroresExteriores.NUMERO_NEGATIVO;
+
 import javafx.scene.control.Alert;
 import javafx.scene.control.Alert.AlertType;
 import javafx.scene.paint.Color;

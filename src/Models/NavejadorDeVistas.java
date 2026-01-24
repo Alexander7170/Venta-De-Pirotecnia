@@ -28,4 +28,5 @@ public class NavejadorDeVistas {
     public void navegarA(Vista vista){
         this.stage.setScene(vista.getEscena());
     }
+    
 }

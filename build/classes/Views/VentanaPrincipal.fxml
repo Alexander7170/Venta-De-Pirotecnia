@@ -27,7 +27,7 @@
             <Font name="Mongolian Baiti" size="29.0" />
          </font>
       </Button>
-      <Button fx:id="btnGestionarProductosBases" layoutX="274.0" layoutY="498.0" mnemonicParsing="false" onAction="#gestionarProductosBases" prefHeight="38.0" prefWidth="249.0" text="Gestionar Productos Bases">
+      <Button fx:id="btnGestionarProductosBases" layoutX="236.0" layoutY="472.0" mnemonicParsing="false" onAction="#gestionarProductosBases" prefHeight="78.0" prefWidth="326.0" text="Gestionar Productos Bases">
          <font>
             <Font name="Mongolian Baiti" size="18.0" />
          </font>

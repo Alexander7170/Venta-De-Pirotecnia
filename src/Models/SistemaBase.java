@@ -4,7 +4,7 @@
  */
 package Models;
 
-import Exceptions.Items.ItemRepetidoException;
+import Exceptions.ItemRepetidoException;
 import Models.Enums.EErroresInteriores;
 import Models.Enums.ETipoItem;
 import Models.Interfaces.Identificable;

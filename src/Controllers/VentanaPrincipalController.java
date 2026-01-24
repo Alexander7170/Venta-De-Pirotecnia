@@ -5,20 +5,16 @@
 package Controllers;
 
 import Controllers.Utilidades.UtilAlerta;
-import Controllers.Utilidades.UtilEscenaPrincipal;
-import Controllers.Utilidades.UtilLoader;
 import Models.Enums.EErroresExteriores;
 import Models.Enums.EEscenasUrl;
+import Models.NavejadorDeVistas;
 import Models.Sistemas;
 import Models.Vista;
 import java.io.IOException;
 import java.net.URL;
 import java.util.ResourceBundle;
 import javafx.fxml.FXML;
-import javafx.fxml.FXMLLoader;
 import javafx.fxml.Initializable;
-import javafx.scene.Parent;
-import javafx.scene.Scene;
 import javafx.scene.control.Button;
 import javafx.stage.Stage;
 
@@ -40,11 +36,11 @@ public class VentanaPrincipalController implements Initializable {
     private Button btnGestionarProductosBases;
     
     private Vista vistaPrincipal;
-    private Vista PantallaPrincipal;
-    private Vista pantallaGestionPirotecnia;
-    private Vista pantallaGestionMercado;
-    private Scene gestionarMercados;
+    private Vista vistaGestionPirotecnia;
+    private Vista vistaGestionMercado;
     private Sistemas sistemas;
+    private NavejadorDeVistas navejador;
+    
     @FXML
     private void verMiMercaderia(){}
     @FXML
@@ -58,7 +54,6 @@ public class VentanaPrincipalController implements Initializable {
     
     @FXML
     private void editarUnMercado(){
-        UtilEscenaPrincipal.cambiarRoot(root);
         
     }
     @FXML
@@ -68,21 +63,16 @@ public class VentanaPrincipalController implements Initializable {
     }
     @FXML
     private void gestionarProductosBases(){
-        try {
-            FXMLLoader loader = UtilLoader.getLoader(EEscenasUrl.GESTIONAR_PIROTECNIA.getUrl(), this.getClass());
-            Parent root = loader.load();
-            GestionarPirotecniaController controlador = loader.getController();
-            controlador.setEscena(btnGestionarProductosBases.getScene());
-            controlador.setSistemaPirotecnia(this.getSistemas().getSistemaPirotecnia());
-            UtilEscenaPrincipal.cambiarRoot(root);
-        } catch (IOException e) {
-            System.out.println(e.getMessage());
-        }
+        GestionarPirotecniaController controlador = vistaGestionPirotecnia.getControlador();
+        controlador.configurarVentana(this.getSistemas().getSistemaPirotecnia(), this.getNavejador(), this.getVistaPrincipal());
+        controlador.setSistemaPirotecnia(this.getSistemas().getSistemaPirotecnia());
+        this.navejador.navegarA(vistaGestionPirotecnia);
+
     }
     private void inicializarPantallas(){
         try {
-            this.pantallaGestionPirotecnia = new Vista(EEscenasUrl.GESTIONAR_PIROTECNIA, this.getClass());
-            this.pantallaGestionMercado = new Vista(EEscenasUrl.GESTIONAR_MERCADO, this.getClass());
+            this.vistaGestionPirotecnia = new Vista(EEscenasUrl.GESTIONAR_PIROTECNIA, this.getClass());
+            this.vistaGestionMercado = new Vista(EEscenasUrl.GESTIONAR_MERCADO, this.getClass());
         } catch (IOException e) {
             System.out.println(e.getMessage());
             e.printStackTrace();
@@ -91,7 +81,13 @@ public class VentanaPrincipalController implements Initializable {
 
     }
     
-    public void setSistemas(Sistemas sistemas){
+    public void configurarVentana(Sistemas sistemas, Vista vistaPrincipal, NavejadorDeVistas navejador){
+        this.configurarSistemas(sistemas);
+        this.configurarVistaPrincipal(vistaPrincipal);
+        this.configurarNavejador(navejador);
+    }
+    
+    private void configurarSistemas(Sistemas sistemas){
         this.sistemas = sistemas;
     }
     public Sistemas getSistemas(){
@@ -102,9 +98,18 @@ public class VentanaPrincipalController implements Initializable {
         return this.vistaPrincipal;
     }
 
-    public void setVistaPrincipal(Vista vistaPrincipal) {
+    private void configurarVistaPrincipal(Vista vistaPrincipal) {
         this.vistaPrincipal = vistaPrincipal;
     }
+
+    private NavejadorDeVistas getNavejador() {
+        return navejador;
+    }
+
+    public void configurarNavejador(NavejadorDeVistas navejador) {
+        this.navejador = navejador;
+    }
+    
     
     
     

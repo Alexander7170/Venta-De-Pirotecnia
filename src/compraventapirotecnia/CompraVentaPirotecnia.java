@@ -5,17 +5,14 @@
 package compraventapirotecnia;
 
 import Controllers.Utilidades.UtilAlerta;
-import Controllers.Utilidades.UtilEscenaPrincipal;
-import Controllers.Utilidades.UtilLoader;
 import Controllers.VentanaPrincipalController;
 import Models.Enums.EErroresExteriores;
 import Models.Enums.EEscenasUrl;
+import Models.NavejadorDeVistas;
 import Models.Sistemas;
 import Models.Vista;
+import java.io.IOException;
 import javafx.application.Application;
-import javafx.fxml.FXMLLoader;
-import javafx.scene.Parent;
-import javafx.scene.Scene;
 
 import javafx.stage.Stage;
 
@@ -24,26 +21,33 @@ import javafx.stage.Stage;
  * @author Alexander
  */
 public class CompraVentaPirotecnia extends Application{
-
+    private NavejadorDeVistas navejador;
+    private Sistemas sistemas;
+    private Vista vistaPrincipal;
+    
     @Override
     public void start(Stage stage) throws Exception {
-        Vista vistaPrincipal = new Vista(EEscenasUrl.VENTANA_PRINCIPAL, this.getClass());
-        try {
-            Sistemas sistemas = new Sistemas();
-            VentanaPrincipalController controladorPrincipal = vistaPrincipal.getControlador();
-            controladorPrincipal.setSistemas(sistemas);
-            controladorPrincipal.setVistaPrincipal(vistaPrincipal);
-            stage.setScene(vistaPrincipal.getEscena());
-            stage.show();
-        } catch (RuntimeException e) {
-            System.out.println(e.getMessage());
-            e.printStackTrace();
-            UtilAlerta.crearYMostrarAlertaError(EErroresExteriores.BUG, "buscar sistemas");
-        }
+        inicializarConfiguracion(stage);
+        setearConfiguracion();
+        stage.show();
     }
-
     public static void main(String[] args) {
         Application.launch(args);
     }
     
+    private void inicializarConfiguracion(Stage stage){
+        stage.setTitle("Compra de pirotecnia");
+        this.navejador = new NavejadorDeVistas(stage);
+        try {
+            this.vistaPrincipal = new Vista(EEscenasUrl.VENTANA_PRINCIPAL, this.getClass());
+            this.sistemas = new Sistemas();
+        } catch (IOException| RuntimeException e) {
+            System.out.println(e.getMessage());
+            e.printStackTrace();
+        }
+    }
+    private void setearConfiguracion(){
+        VentanaPrincipalController controllerPrincipal = vistaPrincipal.getControlador();
+        controllerPrincipal.configurarVentana(sistemas, vistaPrincipal, navejador);
+    }
 }

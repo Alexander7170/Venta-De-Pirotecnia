@@ -5,26 +5,17 @@
 package Controllers;
 
 import Controllers.Utilidades.UtilAlerta;
-import Controllers.Utilidades.UtilLoader;
-import Controllers.Utilidades.UtilStage;
+
 import Exceptions.NumeroNegativoException;
 import Models.Enums.EErroresExteriores;
 import Models.Marca;
-import Models.Sucursal;
-import Models.Enums.EEscenasUrl;
-import java.io.IOException;
 import java.net.URL;
-import java.util.ArrayList;
-import java.util.HashMap;
 import java.util.ResourceBundle;
 import javafx.fxml.FXML;
-import javafx.fxml.FXMLLoader;
 import javafx.fxml.Initializable;
 import javafx.scene.control.Button;
 import javafx.scene.control.CheckBox;
-import javafx.scene.control.ListView;
 import javafx.scene.control.TextField;
-import javafx.stage.Modality;
 import javafx.stage.Stage;
 
 /**
@@ -56,7 +47,8 @@ public class EditMercadoController implements Initializable {
 
     @FXML
     private void salir(){
-        UtilStage.closeStage(btnSalir);
+        Stage esteStage = (Stage)btnSalir.getScene().getWindow();
+        esteStage.close();
     }
     @FXML
     private void guardar(){
@@ -91,7 +83,7 @@ public class EditMercadoController implements Initializable {
             } catch (NumeroNegativoException e) {
                 UtilAlerta.crearYMostrarAlertaError(EErroresExteriores.NUMERO_NEGATIVO, "Compra Minima");
             }
-            UtilStage.closeStage(btnGuardar);
+            this.salir();
         }
         if(nombreCampoVacioError != null){
             UtilAlerta.crearYMostrarAlertaError(EErroresExteriores.CAMPO_INCOMPLETO, nombreCampoVacioError);

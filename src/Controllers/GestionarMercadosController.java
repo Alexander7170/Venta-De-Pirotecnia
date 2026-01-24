@@ -6,9 +6,7 @@ package Controllers;
 
 import Controllers.Utilidades.UtilAlerta;
 import Controllers.Utilidades.UtilEscenaPrincipal;
-import Controllers.Utilidades.UtilLoader;
-import Controllers.Utilidades.UtilStage;
-import Exceptions.Items.ItemRepetidoException;
+import Exceptions.ItemRepetidoException;
 import Exceptions.NumeroNegativoException;
 import Models.Enums.EErroresExteriores;
 import Models.Marca;
@@ -17,10 +15,13 @@ import Models.SistemaMarcas;
 import Models.Sucursal;
 import Persistencia.ManipuladorArchivoJson;
 import Models.Enums.EEscenasUrl;
-import Models.Pirotecnia;
+import Models.Enums.ETipoItem;
+import Models.NavejadorDeVistas;
 import Models.SistemaPirotecnia;
 import Models.SistemaProductos;
 import Models.SistemaSucursales;
+import Models.Sistemas;
+import Models.Vista;
 import java.io.IOException;
 import java.net.URL;
 import java.util.ArrayList;
@@ -105,36 +106,42 @@ public class GestionarMercadosController implements Initializable {
     private Marca marcaNueva;
     
     // ATRIBUTOS DE PERSISTENCIA;
-    private ManipuladorArchivoJson<Marca> archivoMarcas;
-    private ManipuladorArchivoJson<Pirotecnia> archivoPirotecnias;
-    private ManipuladorArchivoJson<Producto> archivoProductos;
-    private ManipuladorArchivoJson<Marca> archivoSucursales;
     private SistemaMarcas sistemaMarcas;
     private SistemaProductos sistemaProductos;
     private SistemaSucursales sistemaSucursales;
     private SistemaPirotecnia sistemaPirotecnia;
     
+    private NavejadorDeVistas navegador;
+    private Vista vistaAnterior;
     
     @Override
     public void initialize(URL url, ResourceBundle rb) {
         guardoCambios = true;
-        sistemaMarcas = new SistemaMarcas();
-        sistemaSucursales = new SistemaSucursales();
-        archivoMarcas = new ManipuladorArchivoJson<>(Marca.class, GestionarMercadosController.nombreArchivoPersistencia);
         deshabilitarEdicionDeDatos();
-        if(!archivoMarcas.estaVacioArchivo()){
-            getSistemaMarcas().setMarcas(archivoMarcas.cargarMapaJson());
-            refrescarLista();
-        }
     }    
+    
+    public void inyectarDependencias(NavejadorDeVistas navejador, Vista vistaAnterior, Sistemas sistemas){
+       this.navegador = navejador;
+       this.vistaAnterior  = vistaAnterior;
+       this.sistemaMarcas = sistemas.getSistemaMarcas();
+       this.sistemaPirotecnia = sistemas.getSistemaPirotecnia();
+       this.sistemaProductos = sistemas.getSistemaProductos();
+       this.sistemaSucursales = sistemas.getSistemaSucursales();
+    }
+    
     @FXML
     private void crearNuevoMercado(){
        Marca marcaNueva = this.verEditMercado(null);
        if(marcaNueva != null){
            try {
-               this.getSistemaMarcas().añadirMarca(marcaNueva);
+               this.getSistemaMarcas().agregar(marcaNueva);
            } catch (ItemRepetidoException e) {
                UtilAlerta.crearYMostrarAlertaError(EErroresExteriores.ITEM_REPETIDO, marcaNueva.toString());
+           }
+           catch(RuntimeException e){
+               UtilAlerta.crearYMostrarAlertaError(EErroresExteriores.BUG, "Crear un nuevo mercado");
+               System.out.println(e.getMessage());
+               e.printStackTrace();
            }
            refrescarLista();
            setGuardoCambios(false);
@@ -144,10 +151,10 @@ public class GestionarMercadosController implements Initializable {
     private void eliminarMercado(){
         Marca marcaEliminar = listaMercados.getSelectionModel().getSelectedItem();
         if(marcaEliminar == null){
-            UtilAlerta.crearYMostrarAlertaError(EErroresExteriores.NO_SELECCIONO_ITEM, "Eliminar una marca");
+            UtilAlerta.crearYMostrarAlertaError(EErroresExteriores.NO_SELECCIONO_ITEM, ETipoItem.MARCA.getNombreSimple());
         }
         else{
-            getSistemaMarcas().eliminarMarca(marcaEliminar);
+            getSistemaMarcas().eliminar(marcaEliminar);
             refrescarLista();
             setGuardoCambios(false);
         }
@@ -159,19 +166,26 @@ public class GestionarMercadosController implements Initializable {
         }
         else{
             Marca nuevaMarca = this.verEditMercado(viejaMarca);
-            this.getSistemaMarcas().modificarMarca(viejaMarca, nuevaMarca);
+            try {
+                this.getSistemaMarcas().modificar(viejaMarca, nuevaMarca);
+            } catch (ItemRepetidoException e) {
+                UtilAlerta.crearYMostrarAlertaError(EErroresExteriores.ITEM_REPETIDO, ETipoItem.MARCA.getNombreSimple());
+                System.out.println(e.getMessage());
+                e.printStackTrace();
+            }
             this.refrescarLista();
         }
     }
     
     @FXML
     private void volver(){
-        UtilEscenaPrincipal.cambiarRoot(rootAnterior);
+      this.getNavegador().navegarA(vistaAnterior);
     }
     
     @FXML
     private void resetearValoresPredeterminados(){
     }
+    
     @FXML
     private void edicionDeDatos(){
         if(edicionDeDatos.isSelected()){
@@ -290,25 +304,16 @@ public class GestionarMercadosController implements Initializable {
     }
     
     public Marca verEditMercado(Marca m){
-        FXMLLoader loader = UtilLoader.getLoader(EEscenasUrl.EDIT_MERCADO.getUrl(), this.getClass());
-        Stage stage = null;
+        Vista editMercado = null;
         try {
-            stage = UtilStage.getStage(loader, "Nueva Marca", Modality.APPLICATION_MODAL);
-            }catch (IOException e) {
-            System.out.println(e.getMessage());
-            }
-        EditMercadoController controladorEditMercado = loader.getController();
+            editMercado = new Vista(EEscenasUrl.EDIT_MERCADO, this.getClass());
+        } catch (IOException e) {
+            UtilAlerta.crearYMostrarAlertaError(EErroresExteriores.BUG, "Ver edicion mercado");
+        }
+        EditMercadoController controladorEditMercado = editMercado.getControlador();
         controladorEditMercado.setMarcaNueva(m);
-        stage.showAndWait();
+        this.getNavegador().navejarANuevaVentana(editMercado, "Editar un mercado");
         return controladorEditMercado.getMarcaNueva();
-    }
-
-    public ManipuladorArchivoJson<Marca> getArchivoMarcas() {
-        return archivoMarcas;
-    }
-
-    public void setArchivoMarcas(ManipuladorArchivoJson<Marca> archivoMarcas) {
-        this.archivoMarcas = archivoMarcas;
     }
 
     public SistemaMarcas getSistemaMarcas() {
@@ -327,18 +332,10 @@ public class GestionarMercadosController implements Initializable {
         this.guardoCambios = guardoCambios;
     }
 
-    public Parent getRootAnterior() {
-        return rootAnterior;
-    }
 
-    public void setRootAnterior(Parent rootAnterior) {
-        this.rootAnterior = rootAnterior;
-    }
-    
     private void refrescarLista(){
-        listaMercados.getItems().setAll(this.getSistemaMarcas().getListaMarcas());
+        listaMercados.getItems().setAll(this.getSistemaMarcas().getMapa().values());
     }
-
 
     public Marca getMarcaNueva() {
         return marcaNueva;
@@ -357,18 +354,41 @@ public class GestionarMercadosController implements Initializable {
         }
     }
     private Sucursal verEditSucursal(Sucursal sucursal){
-        FXMLLoader loader = UtilLoader.getLoader(EEscenasUrl.EDIT_SUCURSAL.getUrl(), this.getClass());
-        Stage stage = new Stage();
+        Vista editSucursal = null;
         try {
-            stage = UtilStage.getStage(loader, "Configurar Sucursal", Modality.APPLICATION_MODAL);
+            editSucursal = new Vista(EEscenasUrl.EDIT_SUCURSAL, this.getClass());
         } catch (IOException e) {
+            UtilAlerta.crearYMostrarAlertaError(EErroresExteriores.BUG, "Ver edicion sucursal");
             System.out.println(e.getMessage());
+            e.printStackTrace();
         }
-        EditSucursalController controladorEditSucursal = loader.getController();
+        EditSucursalController controladorEditSucursal = editSucursal.getControlador();
         controladorEditSucursal.setSucursalNueva(sucursal);
-        stage.showAndWait();
+        this.getNavegador().navejarANuevaVentana(editSucursal, "editar una sucursal");
         return controladorEditSucursal.getSucursalNueva();
     }
+
+    public SistemaProductos getSistemaProductos() {
+        return sistemaProductos;
+    }
+
+    public SistemaSucursales getSistemaSucursales() {
+        return sistemaSucursales;
+    }
+
+    public SistemaPirotecnia getSistemaPirotecnia() {
+        return sistemaPirotecnia;
+    }
+
+    public NavejadorDeVistas getNavegador() {
+        return navegador;
+    }
+
+    public Vista getVistaAnterior() {
+        return vistaAnterior;
+    }
+    
+    
        
     
 }

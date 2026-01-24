@@ -5,30 +5,23 @@
 package Controllers;
 
 import Controllers.Utilidades.UtilAlerta;
-import Controllers.Utilidades.UtilEscenaPrincipal;
-import Controllers.Utilidades.UtilLoader;
-import Controllers.Utilidades.UtilStage;
-import Exceptions.Items.ItemRepetidoException;
+import Exceptions.ItemRepetidoException;
 import Models.Enums.EErroresExteriores;
 import Models.Pirotecnia;
 import Models.SistemaPirotecnia;
-import Persistencia.ManipuladorArchivoJson;
 import Models.Enums.EEscenasUrl;
+import Models.NavejadorDeVistas;
+import Models.Vista;
 import java.io.IOException;
 import java.net.URL;
 import java.util.Optional;
 import java.util.ResourceBundle;
 import javafx.fxml.FXML;
-import javafx.fxml.FXMLLoader;
 import javafx.fxml.Initializable;
-import javafx.scene.Parent;
-import javafx.scene.Scene;
 import javafx.scene.control.Alert;
 import javafx.scene.control.Button;
 import javafx.scene.control.ButtonType;
 import javafx.scene.control.ListView;
-import javafx.stage.Modality;
-import javafx.stage.Stage;
 
 /**
  * FXML Controller class
@@ -45,31 +38,30 @@ public class GestionarPirotecniaController implements Initializable {
     private Button btnEliminar;
     @FXML
     private ListView<Pirotecnia> listaPirotecnia;
-    
     @FXML
     private Button btnVolver;
-    private ManipuladorArchivoJson<Pirotecnia> archivoPirotecnia;
+    
     private SistemaPirotecnia sistemaPirotecnia;
-    private Parent rootAnterior;
-    private Scene escenaPrincipal;
+    private Vista vistaAnterior;
+    private NavejadorDeVistas navejador;
     
     @Override
     public void initialize(URL url, ResourceBundle rb) {
-        this.archivoPirotecnia = new ManipuladorArchivoJson<>(Pirotecnia.class,"DatosPirotecnia.json");
-        this.sistemaPirotecnia = new SistemaPirotecnia();
-        if(!archivoPirotecnia.estaVacioArchivo()){
-            this.getSistemaPirotecnia().setPirotecnias(archivoPirotecnia.cargarMapaJson());
-            this.refrescarListaPirotecnia();
-        }
         
+    }
+    
+    public void configurarVentana(SistemaPirotecnia sistemaPirotecnia, NavejadorDeVistas navejador, Vista vistaAnterior){
+        this.setSistemaPirotecnia(sistemaPirotecnia);
+        this.setNavejador(navejador);
+        this.setVistaAnterior(vistaAnterior);
     }
     
     @FXML
     private void agregar(){
-        Pirotecnia p = this.verEditPirotecnia(null);
+        Pirotecnia p = this.navejarAEditPirotecnia(null);
         if(p != null){
             try {
-                this.getSistemaPirotecnia().añadirPirotecnia(p);
+                this.getSistemaPirotecnia().agregar(p);
                 this.refrescarListaPirotecnia();
             } catch (ItemRepetidoException e) {
                 Alert alerta = UtilAlerta.crearAlerta(e.getMessage(), Alert.AlertType.ERROR);
@@ -89,10 +81,14 @@ public class GestionarPirotecniaController implements Initializable {
                 UtilAlerta.crearYMostrarAlertaError(EErroresExteriores.NO_SELECCIONO_ITEM, "Pirotecnia a modificar");
             }
             else{
-             Pirotecnia nuevaPirotecnia = this.verEditPirotecnia(viejaPirotecnia);
-             this.getSistemaPirotecnia().modificarPirotecnia(viejaPirotecnia, nuevaPirotecnia);
+             Pirotecnia nuevaPirotecnia = this.navejarAEditPirotecnia(viejaPirotecnia);
+             this.getSistemaPirotecnia().modificar(viejaPirotecnia, nuevaPirotecnia);
              this.refrescarListaPirotecnia();
             }
+        }
+        catch(ItemRepetidoException e){
+            UtilAlerta.crearYMostrarAlertaError(EErroresExteriores.ITEM_REPETIDO, "una pirotecnia");
+            e.printStackTrace();
         }
         catch(RuntimeException e){
             UtilAlerta.crearYMostrarAlertaError(EErroresExteriores.BUG, "Modificar una pirotecnia");
@@ -110,7 +106,7 @@ public class GestionarPirotecniaController implements Initializable {
             Optional<ButtonType> unBoton = alerta.showAndWait();
             if(unBoton.isPresent() && unBoton.get() == ButtonType.OK){
                 try{
-                    this.getSistemaPirotecnia().eliminarPirotecnia(p);
+                    this.getSistemaPirotecnia().eliminar(p);
                     this.refrescarListaPirotecnia();
                 } catch (RuntimeException e) {
                     UtilAlerta.crearYMostrarAlertaError(EErroresExteriores.BUG, "Eliminar una pirotecnia");
@@ -122,46 +118,27 @@ public class GestionarPirotecniaController implements Initializable {
     }
     @FXML
     private void volver(){
-        this.getArchivoPirotecnia().guardarJson(sistemaPirotecnia.getPirotecnias());
-        UtilEscenaPrincipal.cambiarRoot(rootAnterior);
+        this.getNavejador().navegarA(vistaAnterior);
     }
     
-    private Pirotecnia verEditPirotecnia(Pirotecnia p){
-        Pirotecnia nuevaPirotecnia = null;
+    private Pirotecnia navejarAEditPirotecnia(Pirotecnia p){
+        Pirotecnia resultado = null;
         try {
-            FXMLLoader loader = UtilLoader.getLoader(EEscenasUrl.EDIT_PIROTECNIA.getUrl(), this.getClass());
-            Stage stage = UtilStage.getStage(loader, "Cuestionario Pirotecnia", Modality.APPLICATION_MODAL);
-            EditPirotecniaController controladorEditPirotecnia = loader.getController();
+            Vista editPirotecnia = new Vista(EEscenasUrl.EDIT_PIROTECNIA, this.getClass());
+            EditPirotecniaController controladorEditPirotecnia = editPirotecnia.getControlador();
             controladorEditPirotecnia.setPirotecnia(p);
-            stage.showAndWait();
-            nuevaPirotecnia = controladorEditPirotecnia.getPirotecnia();
+            this.getNavejador().navejarANuevaVentana(editPirotecnia, "Edicion pírotecnia");
+            resultado = controladorEditPirotecnia.getPirotecnia();
         } catch (IOException e) {
             System.out.println(e.getMessage());
             e.printStackTrace();
         }
-        return nuevaPirotecnia;
+        return resultado;
         
     }
     
     private void refrescarListaPirotecnia(){
-        
-        this.listaPirotecnia.getItems().setAll(this.sistemaPirotecnia.getListaPirotecnia());
-    }
-
-    public Scene getEscenaPrincipal() {
-        return escenaPrincipal;
-    }
-
-    public void setEscenaPrincipal(Scene escenaPrincipal) {
-        this.escenaPrincipal = escenaPrincipal;
-    }
-
-    public ManipuladorArchivoJson<Pirotecnia> getArchivoPirotecnia() {
-        return archivoPirotecnia;
-    }
-
-    public void setArchivoPirotecnia(ManipuladorArchivoJson<Pirotecnia> archivoPirotecnia) {
-        this.archivoPirotecnia = archivoPirotecnia;
+        this.listaPirotecnia.getItems().setAll(this.sistemaPirotecnia.getMapa().values());
     }
 
     public SistemaPirotecnia getSistemaPirotecnia() {
@@ -172,12 +149,19 @@ public class GestionarPirotecniaController implements Initializable {
         this.sistemaPirotecnia = sistemaPirotecnia;
     }
 
-    public Scene getEscena() {
-        return escenaPrincipal;
+    public NavejadorDeVistas getNavejador() {
+        return navejador;
     }
 
-    public void setEscena(Scene escena) {
-        this.escenaPrincipal = escena;
+    public void setNavejador(NavejadorDeVistas navejador) {
+        this.navejador = navejador;
     }
     
+    public Vista getVistaAnterior() {
+        return vistaAnterior;
+    }
+
+    private void setVistaAnterior(Vista vistaAnterior) {
+        this.vistaAnterior = vistaAnterior;
+    }
 }

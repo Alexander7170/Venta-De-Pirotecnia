@@ -39,6 +39,4 @@ public class Vista {
     public FXMLLoader getLoader() {
         return loader;
     }
-    
-    
 }

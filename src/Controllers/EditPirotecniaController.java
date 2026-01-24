@@ -5,7 +5,6 @@
 package Controllers;
 
 import Controllers.Utilidades.UtilAlerta;
-import Controllers.Utilidades.UtilStage;
 import Exceptions.NumeroNegativoException;
 import Models.Enums.EErroresExteriores;
 import Models.Enums.EMarcaFabricadoras;
@@ -22,6 +21,7 @@ import javafx.scene.control.Button;
 import javafx.scene.control.ChoiceBox;
 import javafx.scene.control.Label;
 import javafx.scene.control.TextField;
+import javafx.stage.Stage;
 
 /**
  * FXML Controller class
@@ -135,13 +135,14 @@ public class EditPirotecniaController implements Initializable {
             UtilAlerta.crearYMostrarAlertaError(EErroresExteriores.CAMPO_CON_CARACTERES, nombreCampoConCaracteres);
         }
         else{
-            UtilStage.closeStage(btnCancelar);
+            this.cancelar();
         }
     }
     
     @FXML
     private void cancelar(){
-        UtilStage.closeStage(btnCancelar);
+        Stage estaVentana = (Stage)this.btnCancelar.getScene().getWindow();
+        estaVentana.close();
     }
 
     public Pirotecnia getPirotecnia() {
