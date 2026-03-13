@@ -9,5 +9,5 @@ package Models.Interfaces;
  * @author Alexander
  */
 public interface Identificable {
-    String getIdentificador();
+    String getId();
 }

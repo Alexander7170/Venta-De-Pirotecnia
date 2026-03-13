@@ -6,17 +6,19 @@
 <?import javafx.scene.layout.AnchorPane?>
 <?import javafx.scene.text.Font?>
 
-<AnchorPane id="AnchorPane" prefHeight="505.0" prefWidth="754.0" xmlns="http://javafx.com/javafx/25" xmlns:fx="http://javafx.com/fxml/1" fx:controller="Controllers.GestionarPirotecniaController">
+<AnchorPane id="AnchorPane" prefHeight="700.0" prefWidth="1200.0" xmlns="http://javafx.com/javafx/25" xmlns:fx="http://javafx.com/fxml/1" fx:controller="Controllers.GestionarPirotecniaController">
    <children>
-      <Button fx:id="btnAgregar" layoutX="46.0" layoutY="438.0" mnemonicParsing="false" onAction="#agregar" prefHeight="46.0" prefWidth="93.0" text="Agregar" />
-      <Button fx:id="btnModificar" layoutX="205.0" layoutY="438.0" mnemonicParsing="false" onAction="#modificar" prefHeight="46.0" prefWidth="93.0" text="Modificar" />
-      <Button fx:id="btnEliminar" layoutX="344.0" layoutY="438.0" mnemonicParsing="false" onAction="#eliminar" prefHeight="46.0" prefWidth="93.0" text="Eliminar" />
+      <Button fx:id="btnAgregar" layoutX="285.0" layoutY="438.0" mnemonicParsing="false" onAction="#agregar" prefHeight="46.0" prefWidth="93.0" text="Agregar" />
+      <Button fx:id="btnModificar" layoutX="388.0" layoutY="438.0" mnemonicParsing="false" onAction="#modificar" prefHeight="46.0" prefWidth="93.0" text="Modificar" />
+      <Button fx:id="btnEliminar" layoutX="491.0" layoutY="438.0" mnemonicParsing="false" onAction="#eliminar" prefHeight="46.0" prefWidth="93.0" text="Eliminar" />
       <Label layoutX="205.0" layoutY="14.0" prefHeight="46.0" prefWidth="300.0" text="Productos Bases del Mercado de pirotecnia">
          <font>
             <Font size="15.0" />
          </font>
       </Label>
-      <Button fx:id="btnVolver" layoutX="23.0" layoutY="14.0" mnemonicParsing="false" onAction="#volver" prefHeight="36.0" prefWidth="75.0" text="&lt;-- Volver" />
+      <Button fx:id="btnVolver" layoutX="42.0" layoutY="438.0" mnemonicParsing="false" onAction="#volver" prefHeight="46.0" prefWidth="93.0" text="Volver" />
       <ListView fx:id="listaPirotecnia" layoutX="42.0" layoutY="60.0" prefHeight="354.0" prefWidth="670.0" />
+      <Button fx:id="btnGuardarCambios" layoutX="149.0" layoutY="438.0" mnemonicParsing="false" onAction="#guardarCambios" prefHeight="46.0" prefWidth="124.0" text="Guardar Cambios" />
+      <Button fx:id="btnCrearProducto" layoutX="601.0" layoutY="438.0" mnemonicParsing="false" onAction="#crearProducto" prefHeight="46.0" prefWidth="124.0" text="Crear Producto" />
    </children>
 </AnchorPane>

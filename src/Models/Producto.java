@@ -4,7 +4,9 @@
  */
 package Models;
 
+import Enums.ESolucionesAExcepciones;
 import Exceptions.NumeroNegativoException;
+import Exceptions.ParametroNuloException;
 import Models.Interfaces.Identificable;
 import Models.Interfaces.SerializableJson;
 
@@ -17,34 +19,26 @@ public class Producto implements SerializableJson, Identificable{
     public static final String separador = " - ";
     private String idPirotecnia;
     private String idDistribuidora;
-    private double precio;
-
-    public Producto(Pirotecnia pirotecnia, Marca idVendedor, double precio)
-    throws NumeroNegativoException{
-        this.setIdPirotecnia(pirotecnia);
-        this.setIdDistribuidora(idVendedor);
+    private int precio;
+    private int precioConIva;
+    public Producto(String idPirotecnia, String idMarcaDistribuidora, int precio, boolean incluyeIVA){
+        this.setIdPirotecnia(idPirotecnia);
+        this.setIdMarcaDistribuidora(idMarcaDistribuidora);
         this.setPrecio(precio);
+        if(!incluyeIVA){
+            precioConIva = (int) Math.round(precio * 1.21);
+        }
+        else{
+            precioConIva = precio;
+        }
     }
 
-    public String getIdPirotecnia(){
-        return idPirotecnia;
-    }
-
-    public void setIdPirotecnia(Pirotecnia pirotecnia) throws IllegalArgumentException{
+    public void setIdPirotecnia(String pirotecnia){
         if(pirotecnia == null){
-            throw new IllegalArgumentException("No se a podido setear la pirotecnia porque es valor es nulo");
+            throw new ParametroNuloException("Pirotecnia");
         }
         else{
-            this.setIdPirotecnia(pirotecnia.getIdPirotecnia());
-        }
-    }
-    
-    public void setIdPirotecnia(String idUniversal) throws IllegalArgumentException{
-        if(idUniversal == null || idUniversal.isEmpty()){
-            throw new IllegalArgumentException("Error el set de Id Universal es nulo");
-        }
-        else{
-            this.idPirotecnia = idUniversal;
+            this.idPirotecnia = pirotecnia;
         }
     }
 
@@ -52,29 +46,36 @@ public class Producto implements SerializableJson, Identificable{
         return this.idDistribuidora;
     }
 
-    public void setIdDistribuidora(Marca marca) throws IllegalArgumentException{
-        if(marca == null){
-            throw new IllegalArgumentException("Error, la marca distribuidora es nula");
+    public void setIdMarcaDistribuidora(String idMarca){
+        if(idMarca == null || idMarca.isEmpty()){
+            throw new ParametroNuloException("Marca");
         }
         else{
-            this.setIdDistribuidora(marca.getIdMarca());
-        }
-    }
-    
-    public void setIdDistribuidora(String idDistribuidora) throws IllegalArgumentException{
-        if(idDistribuidora == null || idDistribuidora.isEmpty()){
-            throw new IllegalArgumentException("Error, el id de la distribuidora es nulo");
-        }
-        else{
-            this.idDistribuidora = idDistribuidora;
+            this.idDistribuidora = idMarca;
         }
     }
 
-    public double getPrecio() {
+    public int getPrecio() {
         return precio;
     }
-    
-    public void setPrecio(double precioTotal) throws NumeroNegativoException{
+    public int getPrecioConIVA(){
+        return precioConIva;
+    }
+    public String getPrecioFacilDeLeer(){
+        StringBuilder textoPrecioFacilDeLeer = new StringBuilder();
+        String SprecioConIva = String.valueOf(this.precioConIva);
+        int contador = 0;
+        for(int i = SprecioConIva.length() -1; i >= 0; i--){
+            contador += 1;
+            textoPrecioFacilDeLeer.append(SprecioConIva.charAt(i));
+            if(contador == 3 && i != 0){
+                textoPrecioFacilDeLeer.append(".");
+                contador = 0;
+            }
+        }
+        return textoPrecioFacilDeLeer.reverse().toString();
+    }
+    public void setPrecio(int precioTotal){
         if(precioTotal < 0){
             throw new NumeroNegativoException("Precio");
         }
@@ -82,9 +83,15 @@ public class Producto implements SerializableJson, Identificable{
             this.precio = precioTotal;
         }
     }
+    public boolean esMarcaDe(String  idMarca){
+        return this.idDistribuidora.equals(idMarca);
+    }
+    public boolean esModeloPirotecniaDe(String idPirotecnia){
+        return this.idPirotecnia.equals(idPirotecnia);
+    }
     
-    public String getIdProductoVenta(){
-        return this.getIdDistribuidora() + " - " + this.getIdPirotecnia();
+    public String getIdPirotecnia(){
+        return idPirotecnia;
     }
 
     @Override
@@ -93,8 +100,8 @@ public class Producto implements SerializableJson, Identificable{
     }
 
     @Override
-    public String getIdentificador() {
-        return getIdProductoVenta();
+    public String getId() {
+        return this.getIdDistribuidora() + " - " + this.getIdPirotecnia();
     }
     
     
@@ -102,8 +109,7 @@ public class Producto implements SerializableJson, Identificable{
     public String toString(){
         StringBuilder sb = new StringBuilder();
         sb.append("id producto: ").append(this.getIdPirotecnia()).append(Producto.separador);
-        sb.append("Id vendedor: ").append(this.getIdDistribuidora()).append(Producto.separador);
-        sb.append("Precio total: ").append(this.getPrecio()).append(Producto.separador);
+        sb.append("Precio con iva: ").append(this.getPrecioFacilDeLeer()).append(Producto.separador);
         return sb.toString();
     }
     @Override
@@ -111,6 +117,6 @@ public class Producto implements SerializableJson, Identificable{
         if(this == obj) return true;
         if(!(obj instanceof Producto)) return false;
         Producto otro = (Producto)obj;
-        return otro.getIdProductoVenta().equals(this.getIdProductoVenta());
+        return otro.getId().equals(this.getId());
     }
 }

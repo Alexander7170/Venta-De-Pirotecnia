@@ -4,7 +4,6 @@
  */
 package Models;
 
-import Models.Enums.ETipoItem;
 
 /**
  *
@@ -13,7 +12,7 @@ import Models.Enums.ETipoItem;
 public class SistemaPirotecnia extends SistemaBase<Pirotecnia>{
 
     public SistemaPirotecnia() {
-        super(Pirotecnia.class,"Datos_Pirotecnias.json", ETipoItem.PIROTECNIA);
+        super(Pirotecnia.class,"Datos_Pirotecnias.json", "Pirotecnia");
     }
     
 }

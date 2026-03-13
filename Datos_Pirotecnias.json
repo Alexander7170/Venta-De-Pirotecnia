@@ -1,0 +1,52 @@
+{
+  "JUPITER - 01": {
+    "numeroTiros": 10,
+    "marcaFabricadora": "JUPITER",
+    "nombre": "Crepipasta",
+    "numeroDeProducto": "01",
+    "tipoPirotecnia": "TORTAS",
+    "puntuacionCalidad": 1.0,
+    "imgURL": "",
+    "ClaseAbstracta": "Models.Torta"
+  },
+  "CIENFUEGOS - 001": {
+    "numeroTiros": 100,
+    "marcaFabricadora": "CIENFUEGOS",
+    "nombre": "Parot",
+    "numeroDeProducto": "001",
+    "tipoPirotecnia": "TORTAS",
+    "puntuacionCalidad": 5.03,
+    "imgURL": "",
+    "ClaseAbstracta": "Models.Torta"
+  },
+  "CELEBRATION - 250": {
+    "numeroTiros": 62,
+    "marcaFabricadora": "CELEBRATION",
+    "nombre": "Lalolandia",
+    "numeroDeProducto": "250",
+    "tipoPirotecnia": "TORTAS",
+    "puntuacionCalidad": 9.6,
+    "imgURL": "",
+    "ClaseAbstracta": "Models.Torta"
+  },
+  "PUNTO_AUSTRAL - 32": {
+    "numeroTiros": 60,
+    "marcaFabricadora": "PUNTO_AUSTRAL",
+    "nombre": "Ozimadias",
+    "numeroDeProducto": "32",
+    "tipoPirotecnia": "TORTAS",
+    "puntuacionCalidad": 7.0,
+    "imgURL": "",
+    "ClaseAbstracta": "Models.Torta"
+  },
+  "FUEGOLANDIA - 221": {
+    "numeroTiros": 30,
+    "marcaFabricadora": "FUEGOLANDIA",
+    "nombre": "Pochoclos",
+    "numeroDeProducto": "221",
+    "tipoPirotecnia": "TORTAS",
+    "puntuacionCalidad": -7.0,
+    "imgURL": "wwwww",
+    "ClaseAbstracta": "Models.Torta"
+  }
+}

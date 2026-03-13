@@ -5,7 +5,7 @@
 package Persistencia;
 
 import Models.Interfaces.SerializableJson;
-import Models.Utilidades.UtilJson;
+import Utilidades.UtilJson;
 import java.io.File;
 import java.io.FileReader;
 import java.io.FileWriter;

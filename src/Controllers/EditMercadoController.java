@@ -4,10 +4,14 @@
  */
 package Controllers;
 
-import Controllers.Utilidades.UtilAlerta;
+import Utilidades.UtilAlerta;
 
-import Exceptions.NumeroNegativoException;
-import Models.Enums.EErroresExteriores;
+import Enums.ErroresPosiblesPorUsuario;
+import Exceptions.ParametroNuloException;
+import Models.AdministradorDePantallas;
+import Models.InputTextoNumericoUsuario;
+import Models.InputTextoUsuario;
+import Models.Interfaces.InyectableAdministradorDePantallas;
 import Models.Marca;
 import java.net.URL;
 import java.util.ResourceBundle;
@@ -16,16 +20,16 @@ import javafx.fxml.Initializable;
 import javafx.scene.control.Button;
 import javafx.scene.control.CheckBox;
 import javafx.scene.control.TextField;
-import javafx.stage.Stage;
+import Models.Interfaces.esEditDeObjecto;
+import Models.ListaDeInputsDatos;
 
 /**
  * FXML Controller class
  *
  * @author Alexander
  */
-public class EditMercadoController implements Initializable {
-    @FXML
-    private TextField txtId;
+public class EditMercadoController implements Initializable, esEditDeObjecto<Marca>,InyectableAdministradorDePantallas{
+    
     @FXML
     private TextField txtNombre;
     @FXML
@@ -38,72 +42,80 @@ public class EditMercadoController implements Initializable {
     private Button btnSalir;
     @FXML
     private CheckBox incluyeIVA;
+    private AdministradorDePantallas administradorDePantallas;
+    private Marca modeloMercado;
+    private ListaDeInputsDatos listaInputsDatos;
     
-    private Marca marcaNueva;
     @Override
     public void initialize(URL url, ResourceBundle rb) {
-        // TODO
+        listaInputsDatos = new ListaDeInputsDatos();
+        InputTextoUsuario inputNombre = new InputTextoUsuario(txtNombre, false);
+        InputTextoUsuario inputCompraMinima = new InputTextoNumericoUsuario(txtCompraMinima, false,false, false);
+        InputTextoUsuario inputSitioWeb = new InputTextoUsuario(txtSitioWeb, true);
+        listaInputsDatos.agregarInputUsuarioALista(inputNombre);
+        listaInputsDatos.agregarInputUsuarioALista(inputCompraMinima);
+        listaInputsDatos.agregarInputUsuarioALista(inputSitioWeb);
     }    
 
     @FXML
     private void salir(){
-        Stage esteStage = (Stage)btnSalir.getScene().getWindow();
-        esteStage.close();
+        administradorDePantallas.cerrarVentanaModal();
     }
     @FXML
     private void guardar(){
-        String id = txtId.getText();
-        String nombre = txtNombre.getText();
-        String SCompraMinima = txtCompraMinima.getText();
-        String sitioWeb = txtSitioWeb.getText();
-        boolean incluyeIVA = this.incluyeIVA.isSelected();
-        String nombreCampoConString = null;
-        String nombreCampoVacioError = null;
-        if(id.isEmpty()){
-            nombreCampoVacioError = "Id";
-        }
-        else if(nombre.isEmpty()){
-            nombreCampoVacioError = "Nombre";
-        }
-        else if(SCompraMinima.isEmpty()){
-            nombreCampoVacioError = "Compra minima";
-        }
-        else if(!SCompraMinima.matches("-?\\d+")){
-            nombreCampoConString = "Compra Minima";
-        }
-        else{
-            int compraMinima = Integer.parseInt(SCompraMinima);
-            try {
-                if(sitioWeb.isEmpty()){
-                    this.marcaNueva = new Marca(nombre, nombre, compraMinima, incluyeIVA);
+        if(listaInputsDatos.verificarTodosLosDatos()){
+            if(modeloMercado == null){
+                this.modeloMercado = new Marca(txtNombre.getText(), txtSitioWeb.getText(), Integer.parseInt(txtCompraMinima.getText()), incluyeIVA.isSelected());
                 }
-                else{
-                    this.marcaNueva = new Marca(nombre, sitioWeb, nombre, compraMinima, incluyeIVA);
-                }
-            } catch (NumeroNegativoException e) {
-                UtilAlerta.crearYMostrarAlertaError(EErroresExteriores.NUMERO_NEGATIVO, "Compra Minima");
+            else{
+                this.modeloMercado = new Marca(modeloMercado.getId(),txtNombre.getText(), txtSitioWeb.getText(), Integer.parseInt(txtCompraMinima.getText()), incluyeIVA.isSelected());
             }
             this.salir();
         }
-        if(nombreCampoVacioError != null){
-            UtilAlerta.crearYMostrarAlertaError(EErroresExteriores.CAMPO_INCOMPLETO, nombreCampoVacioError);
+    }
+    @Override
+    public void inyectarAdministradorDePantallas(AdministradorDePantallas administradorDePantallas){
+        if(administradorDePantallas == null){
+            throw new ParametroNuloException("Administrador de pantallas");
         }
-        else if(nombreCampoConString != null){
-            UtilAlerta.crearYMostrarAlertaError(EErroresExteriores.CAMPO_CON_CARACTERES, nombreCampoConString);
+        else{
+            this.administradorDePantallas = administradorDePantallas;
         }
+    }
+    @Override
+    public void inyectarModelo(Marca modeloRecibido) {
+        if(modeloRecibido == null){
+            throw new ParametroNuloException("ModeloMercado de inyeccion");
+        }
+        this.modeloMercado = modeloRecibido;
+    }
+    @Override
+    public void cargarModeloAFormulario(){
+        txtNombre.setText(modeloMercado.getNombre());
+        txtCompraMinima.setText(String.valueOf(modeloMercado.getCompraMinima()));
+        incluyeIVA.setSelected(modeloMercado.incluyeIVA());
+        txtSitioWeb.setText(modeloMercado.getSitioWeb());
+        
     }
 
-    public Marca getMarcaNueva() {
-        return marcaNueva;
+    @Override
+    public Marca getModelo() {
+        Marca modeloADevoler = modeloMercado;
+        modeloMercado = null;
+        return modeloADevoler;
     }
 
-    public void setMarcaNueva(Marca marcaNueva) {
-        if(marcaNueva != null){
-            this.marcaNueva = marcaNueva;
-            txtId.setText(this.getMarcaNueva().getIdMarca());
-            txtNombre.setText(this.getMarcaNueva().getNombre());
-            txtCompraMinima.setText(String.valueOf(this.getMarcaNueva().getCompraMinima()));
-            incluyeIVA.setSelected(this.getMarcaNueva().incluyeIVA());
-        }
+    @Override
+    public void limpiarFormulario() {
+        this.txtCompraMinima.setText("");
+        this.txtSitioWeb.setText("");
+        this.txtNombre.setText("");
+        this.incluyeIVA.setSelected(false);
     }
+
+    public void iniciarPreparativos() {
+        limpiarFormulario();
+        listaInputsDatos.resetearMensajesInputInvalido();
+    }
+    
 }

@@ -5,53 +5,24 @@
 <?import javafx.scene.control.Label?>
 <?import javafx.scene.control.TextField?>
 <?import javafx.scene.layout.AnchorPane?>
-<?import javafx.scene.layout.VBox?>
 
-<AnchorPane id="AnchorPane" prefHeight="522.0" prefWidth="507.0" xmlns="http://javafx.com/javafx/25" xmlns:fx="http://javafx.com/fxml/1" fx:controller="Controllers.EditPirotecniaController">
+<AnchorPane id="AnchorPane" prefHeight="568.0" prefWidth="431.0" xmlns="http://javafx.com/javafx/25" xmlns:fx="http://javafx.com/fxml/1" fx:controller="Controllers.EditPirotecniaController">
    <children>
-      <Button fx:id="btnCancelar" layoutX="24.0" layoutY="459.0" mnemonicParsing="false" onAction="#cancelar" prefHeight="45.0" prefWidth="98.0" text="Cancelar" />
-      <Button fx:id="btnGuardar" layoutX="322.0" layoutY="459.0" mnemonicParsing="false" onAction="#guardar" prefHeight="45.0" prefWidth="98.0" text="Guardar" />
-      <VBox layoutX="254.0" layoutY="84.0" prefHeight="62.0" prefWidth="182.0">
-         <children>
-            <Label fx:id="labelNumeroTiros" prefHeight="26.0" prefWidth="114.0" text="Numero de tiros" />
-            <TextField fx:id="txtNumeroTiros" />
-         </children>
-      </VBox>
-      <VBox layoutX="11.0" layoutY="235.0" prefHeight="62.0" prefWidth="221.0">
-         <children>
-            <Label prefHeight="26.0" prefWidth="161.0" text="Imagen de la pirotecnia(URL)" />
-            <TextField fx:id="txtImagen" prefHeight="26.0" prefWidth="201.0" />
-         </children>
-      </VBox>
-      <VBox layoutX="16.0" layoutY="309.0" prefHeight="62.0" prefWidth="162.0">
-         <children>
-            <Label prefHeight="26.0" prefWidth="114.0" text="Puntuacion Calidad" />
-            <TextField fx:id="txtPuntuacionCalidad" />
-         </children>
-      </VBox>
-      <VBox layoutX="14.0" layoutY="161.0" prefHeight="74.0" prefWidth="166.0">
-         <children>
-            <Label prefHeight="26.0" prefWidth="98.0" text="Nombre general" />
-            <TextField fx:id="txtNombre" prefHeight="26.0" prefWidth="206.0" />
-         </children>
-      </VBox>
-      <VBox layoutX="14.0" layoutY="84.0" prefHeight="62.0" prefWidth="166.0">
-         <children>
-            <Label prefHeight="26.0" prefWidth="106.0" text="ID Pirotecnia" />
-            <TextField fx:id="txtId" prefHeight="26.0" prefWidth="67.0" />
-         </children>
-      </VBox>
-      <VBox layoutX="262.0" layoutY="14.0" prefHeight="62.0" prefWidth="199.0">
-         <children>
-            <Label prefHeight="26.0" prefWidth="131.0" text="Tipo pirotecnia" />
-            <ChoiceBox fx:id="tiposPirotecnias" prefWidth="150.0" />
-         </children>
-      </VBox>
-      <VBox layoutX="14.0" layoutY="14.0" prefHeight="62.0" prefWidth="176.0">
-         <children>
-            <Label prefHeight="26.0" prefWidth="131.0" text="Marca de la pirotecnia" />
-            <ChoiceBox fx:id="marcasFabricadoras" prefHeight="26.0" prefWidth="149.0" />
-         </children>
-      </VBox>
+      <Button fx:id="btnCancelar" layoutX="23.0" layoutY="504.0" mnemonicParsing="false" onAction="#cancelar" prefHeight="45.0" prefWidth="98.0" text="Cancelar" />
+      <Button fx:id="btnGuardar" layoutX="204.0" layoutY="504.0" mnemonicParsing="false" onAction="#guardar" prefHeight="45.0" prefWidth="98.0" text="Guardar" />
+      <ChoiceBox fx:id="listaMarcasFabricadoras" layoutX="15.0" layoutY="50.0" prefHeight="26.0" prefWidth="149.0" />
+      <Label layoutX="15.0" layoutY="14.0" prefHeight="26.0" prefWidth="131.0" text="Marca de la pirotecnia" />
+      <Label layoutX="15.0" layoutY="87.0" prefHeight="26.0" prefWidth="106.0" text="ID Pirotecnia" />
+      <TextField fx:id="txtId" layoutX="15.0" layoutY="113.0" prefHeight="26.0" prefWidth="131.0" />
+      <Label layoutX="15.0" layoutY="152.0" prefHeight="26.0" prefWidth="98.0" text="Nombre general" />
+      <TextField fx:id="txtNombre" layoutX="15.0" layoutY="178.0" prefHeight="26.0" prefWidth="206.0" />
+      <Label layoutX="15.0" layoutY="212.0" prefHeight="26.0" prefWidth="161.0" text="Imagen de la pirotecnia(URL)" />
+      <TextField fx:id="txtImagen" layoutX="15.0" layoutY="238.0" prefHeight="26.0" prefWidth="201.0" />
+      <Label layoutX="15.0" layoutY="335.0" prefHeight="26.0" prefWidth="131.0" text="Tipo pirotecnia" />
+      <ChoiceBox fx:id="listaTiposPirotecnias" layoutX="15.0" layoutY="367.0" prefWidth="150.0" />
+      <Label fx:id="labelNumeroTiros" layoutX="15.0" layoutY="405.0" prefHeight="26.0" prefWidth="114.0" text="Numero de tiros" visible="false" />
+      <TextField fx:id="txtNumeroTiros" layoutX="15.0" layoutY="431.0" prefHeight="25.0" prefWidth="150.0" visible="false" />
+      <TextField fx:id="txtPuntuacionCalidad" layoutX="15.0" layoutY="301.0" prefHeight="25.0" prefWidth="150.0" />
+      <Label layoutX="15.0" layoutY="270.0" prefHeight="26.0" prefWidth="114.0" text="Puntuacion Calidad" />
    </children>
 </AnchorPane>

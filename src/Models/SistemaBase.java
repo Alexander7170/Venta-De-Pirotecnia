@@ -4,13 +4,16 @@
  */
 package Models;
 
-import Exceptions.ItemRepetidoException;
-import Models.Enums.EErroresInteriores;
-import Models.Enums.ETipoItem;
+import Enums.ESolucionesAExcepciones;
+import Exceptions.ObjetoInexistenteEnSistemaException;
+import Exceptions.ObjetoRepetidoException;
+import Exceptions.ParametroNuloException;
 import Models.Interfaces.Identificable;
 import Models.Interfaces.SerializableJson;
 import Persistencia.ManipuladorArchivoJson;
+import java.util.ArrayList;
 import java.util.HashMap;
+import java.util.List;
 import java.util.Map;
 
 /**
@@ -20,73 +23,81 @@ import java.util.Map;
 public abstract class SistemaBase<T extends Identificable & SerializableJson> {
     private Map<String, T> mapa;
     private ManipuladorArchivoJson<T> archivoDeSistema;
-    private ETipoItem tipoItem;
-    private static final EErroresInteriores ErrorPorValorNulo = EErroresInteriores.ITEM_NULO;
-
-    public SistemaBase(Class<T> clase, String nameFile, ETipoItem tipoItem) {
+    private String nombreObjeto;
+    
+    public SistemaBase(Class<T> clase, String nameFile, String nombreObjecto) {
         this.inicializarArchivoDeSistema(nameFile, clase);
-        this.inicializarTipoItem(tipoItem);
         this.inicializarMapa();
+        this.nombreObjeto = nombreObjecto;
     }
     
-    public void agregar(T value) throws ItemRepetidoException{
-        verificarValorAAgregar(value);
-        mapa.put(value.getIdentificador(), value);
+    public void agregar(T value){
+        verificarValorNoNulo(value);
+        if(existeYa(value)){
+            throw new ObjetoRepetidoException(nombreObjeto);
+        }
+        else{
+             mapa.put(value.getId(), value);
+        }
+    }
+    
+    public void modificar(T viejoValor, T valorNuevo) {
+        verificarValorNoNulo(valorNuevo);
+        verificarValorNoNulo(viejoValor);
+        if(existeYa(viejoValor)){
+            mapa.replace(viejoValor.getId(), valorNuevo);
+        }
+        else{
+            throw new ObjetoInexistenteEnSistemaException(nombreObjeto);
+        }
         
     }
-    
-    public void modificar(T ViejoValor, T valorNuevo) throws ItemRepetidoException {
-        verificarValorAAgregar(valorNuevo);
-        verificarValorExisteEnSistema(ViejoValor);
-        mapa.replace(ViejoValor.getIdentificador(), valorNuevo);
-    }
     public void eliminar(T valorAEliminar){
-        verificarValorExisteEnSistema(valorAEliminar);
-        mapa.remove(valorAEliminar.getIdentificador());
+        verificarValorNoNulo(valorAEliminar);
+        if(existeYa(valorAEliminar)){
+            mapa.remove(valorAEliminar.getId());
+        }
+        else{
+            throw new ObjetoInexistenteEnSistemaException(nombreObjeto);
+        }
     }
+    public void cargarDatosDeArchivoAMapa(){
+        this.mapa = this.archivoDeSistema.cargarMapaJson();
+    }
+    
     public void guardarCambios(){
         this.archivoDeSistema.guardarJson(mapa);
     }
-    
+    public T buscarObjectoEnSistema(T objeto){
+        return this.buscarObjectoEnSistema(objeto.getId());
+    }
+    public T buscarObjectoEnSistema(String key){
+        if(!this.existeYa(key)){
+            throw new ObjetoInexistenteEnSistemaException(nombreObjeto);
+        }
+        return mapa.get(key);
+    }
+    public boolean existeYa(T valor){
+       return this.existeYa(valor.getId());
+    }
+    public boolean existeYa(String key){
+        return mapa.containsKey(key);
+    }
     // HELPERS
-    
-    private void verificarValorExisteEnSistema(T valor){
-        if(valor == null){
-            throw new IllegalArgumentException(getMensajeDe(ErrorPorValorNulo));
-        }
-        else if(mapa.containsKey(valor.getIdentificador()) == false){
-            throw new IllegalArgumentException(getMensajeDe(EErroresInteriores.ITEM_NO_EXISTE_EN_SISTEMA));
-        }
-    }
-    private void verificarValorAAgregar(T value)throws ItemRepetidoException{
+    private void verificarValorNoNulo(T value){
         if(value == null){
-            throw new IllegalArgumentException(getMensajeDe(ErrorPorValorNulo));
-        }
-        else if(mapa.containsKey(value.getIdentificador())){
-            throw new ItemRepetidoException(getMensajeDe(EErroresInteriores.ITEM_REPETIDO));
+            throw new ParametroNuloException(nombreObjeto);
         }
     }
-    private String getMensajeDe(EErroresInteriores tipoDeError){
-        return tipoDeError.getMensajeDeErrorDetallado(tipoItem);
-    }
+    
     
     // INICIALIZACIONES 
-
-    private void inicializarTipoItem(ETipoItem tipoItem) {
-        if(tipoItem == null){
-            throw new IllegalArgumentException(ErrorPorValorNulo.getMensajeDeErrorDetallado(ETipoItem.ENUM));
-        }
-        else{
-            this.tipoItem = tipoItem;
-        }
-    }
-    
     private void inicializarArchivoDeSistema(String nombreArchivo, Class<T> clase){
         if(nombreArchivo == null || nombreArchivo.isEmpty()){
-            throw new IllegalArgumentException(ErrorPorValorNulo.getMensajeDeErrorDetallado(ETipoItem.NOMBRE_ARCHIVO));
+            throw new ParametroNuloException("nombreArchivo");
         }
         else if(clase == null){
-            throw new IllegalArgumentException(ErrorPorValorNulo.getMensajeDeErrorDetallado(ETipoItem.CLASE));
+            throw new ParametroNuloException("Clase");
         }
         else{
             this.archivoDeSistema = new ManipuladorArchivoJson<>(clase,nombreArchivo);
@@ -98,7 +109,7 @@ public abstract class SistemaBase<T extends Identificable & SerializableJson> {
             this.mapa = new HashMap<>();
         }
         else{
-            this.mapa = this.getArchivoDeSistema().cargarMapaJson();
+            this.cargarDatosDeArchivoAMapa();
         }
     }
     
@@ -106,13 +117,15 @@ public abstract class SistemaBase<T extends Identificable & SerializableJson> {
     public Map<String, T> getMapa() {
         return mapa;
     }
+    public List<T> getDatosDelSistema(){
+        return new ArrayList<>(mapa.values());
+    }
 
     public ManipuladorArchivoJson<T> getArchivoDeSistema() {
         return archivoDeSistema;
     }
-
-
-    public ETipoItem getTipoItem() {
-        return tipoItem;
+    
+    public String getNombreObjecto(){
+        return this.nombreObjeto;
     }
 }

@@ -1,24 +1,23 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
 <?import javafx.scene.control.Button?>
-<?import javafx.scene.control.CheckBox?>
 <?import javafx.scene.control.ChoiceBox?>
 <?import javafx.scene.control.Label?>
 <?import javafx.scene.control.ListView?>
 <?import javafx.scene.control.Separator?>
-<?import javafx.scene.control.TextField?>
 <?import javafx.scene.effect.ColorInput?>
 <?import javafx.scene.layout.AnchorPane?>
+<?import javafx.scene.layout.FlowPane?>
 <?import javafx.scene.layout.VBox?>
 <?import javafx.scene.paint.Color?>
 <?import javafx.scene.paint.LinearGradient?>
 <?import javafx.scene.paint.Stop?>
 <?import javafx.scene.text.Font?>
 
-<AnchorPane id="AnchorPane" prefHeight="663.0" prefWidth="1113.0" xmlns="http://javafx.com/javafx/25" xmlns:fx="http://javafx.com/fxml/1" fx:controller="Controllers.GestionarMercadosController">
+<AnchorPane id="AnchorPane" prefHeight="700.0" prefWidth="1200.0" xmlns="http://javafx.com/javafx/25" xmlns:fx="http://javafx.com/fxml/1" fx:controller="Controllers.GestionarMercadosController">
    <children>
-      <ListView fx:id="listaProductos" layoutX="420.0" layoutY="56.0" prefHeight="370.0" prefWidth="578.0" />
-      <Button fx:id="btnEditarProducto" layoutX="1003.0" layoutY="102.0" mnemonicParsing="false" onAction="#editarProducto" prefHeight="31.0" prefWidth="36.0" text="Edit">
+      <ListView fx:id="listaProductos" layoutX="474.0" layoutY="53.0" prefHeight="370.0" prefWidth="578.0" />
+      <Button fx:id="btnEditarProducto" layoutX="1057.0" layoutY="105.0" mnemonicParsing="false" onAction="#editarProducto" prefHeight="31.0" prefWidth="36.0" text="Edit">
          <font>
             <Font size="11.0" />
          </font></Button>
@@ -27,11 +26,11 @@
             <Font size="18.0" />
          </font>
       </Label>
-      <Button fx:id="btnGuardarCambios" layoutX="8.0" layoutY="525.0" mnemonicParsing="false" onAction="#guardarCambios" prefHeight="26.0" prefWidth="162.0" text="Guardar cambios" />
-      <Button fx:id="btnCrearNuevoMercado" layoutX="14.0" layoutY="405.0" mnemonicParsing="false" onAction="#crearNuevoMercado" prefHeight="42.0" prefWidth="150.0" text="Crear nuevo mercado" />
-      <ChoiceBox fx:id="listaMercados" layoutX="6.0" layoutY="89.0" prefHeight="26.0" prefWidth="130.0" />
+      <Button fx:id="btnGuardarCambios" layoutX="6.0" layoutY="523.0" mnemonicParsing="false" onAction="#guardarCambios" prefHeight="42.0" prefWidth="162.0" text="Guardar cambios" />
+      <Button fx:id="btnCrearUnMercado" layoutX="12.0" layoutY="410.0" mnemonicParsing="false" onAction="#crearUnMercado" prefHeight="42.0" prefWidth="134.0" text="Crear nuevo mercado" />
+      <ChoiceBox fx:id="listaMercados" layoutX="14.0" layoutY="48.0" prefHeight="26.0" prefWidth="130.0" />
       <ListView fx:id="listaSucursales" layoutX="420.0" layoutY="476.0" prefHeight="168.0" prefWidth="363.0" />
-      <Label layoutX="420.0" layoutY="17.0" prefHeight="31.0" prefWidth="158.0" text="Productos de venta">
+      <Label layoutX="474.0" layoutY="14.0" prefHeight="31.0" prefWidth="158.0" text="Productos de venta">
          <font>
             <Font size="18.0" />
          </font>
@@ -41,7 +40,7 @@
             <Font size="18.0" />
          </font>
       </Label>
-      <Label layoutX="14.0" layoutY="48.0" prefHeight="31.0" prefWidth="86.0" text="Mercados">
+      <Label layoutX="36.0" layoutY="14.0" prefHeight="31.0" prefWidth="86.0" text="Mercados">
          <font>
             <Font size="18.0" />
          </font>
@@ -68,67 +67,78 @@
             </ColorInput>
          </effect>
       </Button>
-      <Button fx:id="btnAgregarProducto" layoutX="1003.0" layoutY="64.0" mnemonicParsing="false" onAction="#agregarProducto" prefHeight="31.0" prefWidth="36.0" text="+" />
-      <Label layoutX="181.0" layoutY="48.0" prefHeight="31.0" prefWidth="142.0" text="Datos mercado">
+      <Label layoutX="167.0" layoutY="48.0" prefHeight="31.0" prefWidth="142.0" text="Datos mercado">
          <font>
             <Font size="18.0" />
          </font>
       </Label>
       <Button fx:id="btnAgregarSucursal" layoutX="795.0" layoutY="479.0" mnemonicParsing="false" onAction="#agregarSucursal" prefHeight="31.0" prefWidth="36.0" text="+" />
-      <Button fx:id="btnEliminarProducto" layoutX="1003.0" layoutY="147.0" mnemonicParsing="false" onAction="#eliminarProducto" prefHeight="31.0" prefWidth="36.0" text="-" />
+      <Button fx:id="btnEliminarProducto" layoutX="1057.0" layoutY="156.0" mnemonicParsing="false" onAction="#eliminarProducto" prefHeight="31.0" prefWidth="36.0" text="-" />
       <Button fx:id="btnEliminarSucursal" layoutX="795.0" layoutY="566.0" mnemonicParsing="false" onAction="#eliminarSucursal" prefHeight="31.0" prefWidth="36.0" text="-" />
       <Button fx:id="btnEditarSucursal" layoutX="795.0" layoutY="521.0" mnemonicParsing="false" onAction="#editarSucursal" prefHeight="31.0" prefWidth="36.0" text="Edit">
          <font>
             <Font size="11.0" />
          </font>
       </Button>
-      <Button fx:id="btnVolver" layoutX="14.0" layoutY="612.0" mnemonicParsing="false" onAction="#volver" prefHeight="31.0" prefWidth="150.0" text="Volver" />
-      <Separator layoutX="405.0" layoutY="2.0" orientation="VERTICAL" prefHeight="382.0" prefWidth="14.0" />
-      <Button fx:id="btnEliminarMercado" layoutX="14.0" layoutY="459.0" mnemonicParsing="false" onAction="#eliminarMercado" prefHeight="26.0" prefWidth="150.0" text="Eliminar mercado" />
-      <VBox layoutX="180.0" layoutY="89.0" prefHeight="282.0" prefWidth="224.0">
-         <children>
-            <Label prefHeight="20.0" prefWidth="162.0" text="Id">
-               <font>
-                  <Font size="14.0" />
-               </font>
-            </Label>
-            <TextField fx:id="txtId" prefHeight="26.0" prefWidth="207.0" />
-            <Separator prefHeight="25.0" prefWidth="178.0" />
-            <Label prefHeight="18.0" prefWidth="261.0" text="Nombre Mercado">
-               <font>
-                  <Font size="14.0" />
-               </font>
-            </Label>
-            <TextField fx:id="txtNombre" prefHeight="26.0" prefWidth="197.0" />
-            <Separator prefHeight="25.0" prefWidth="178.0" />
-            <Label prefHeight="18.0" prefWidth="261.0" text="Sitio web">
-               <font>
-                  <Font size="14.0" />
-               </font>
-            </Label>
-            <TextField fx:id="txtSitioWeb" prefHeight="26.0" prefWidth="200.0" />
-            <Separator prefHeight="25.0" prefWidth="178.0" />
-            <Label prefHeight="18.0" prefWidth="261.0" text="Compra minima mayorista">
-               <font>
-                  <Font size="14.0" />
-               </font>
-            </Label>
-            <TextField fx:id="txtCompraMinima" prefHeight="26.0" prefWidth="207.0" />
-            <Separator prefHeight="26.0" prefWidth="246.0" />
-            <CheckBox fx:id="incluyeIVA" mnemonicParsing="false" prefHeight="20.0" prefWidth="162.0" text="Precios incluyen IVA">
-               <font>
-                  <Font size="14.0" />
-               </font>
-            </CheckBox>
-         </children>
-      </VBox>
+      <Button fx:id="btnVolver" layoutX="136.0" layoutY="581.0" mnemonicParsing="false" onAction="#volver" prefHeight="31.0" prefWidth="104.0" text="Volver" />
+      <Separator layoutX="449.0" layoutY="22.0" orientation="VERTICAL" prefHeight="382.0" prefWidth="14.0" />
+      <Button fx:id="btnEliminarMercado" layoutX="161.0" layoutY="410.0" mnemonicParsing="false" onAction="#eliminarMercado" prefHeight="42.0" prefWidth="134.0" text="Eliminar mercado" />
       <Separator layoutX="156.0" layoutY="2.0" orientation="VERTICAL" prefHeight="389.0" prefWidth="14.0" />
-      <Separator layoutX="163.0" layoutY="384.0" prefHeight="26.0" prefWidth="246.0" />
-      <Button fx:id="btnReestablecer" layoutX="8.0" layoutY="553.0" mnemonicParsing="false" onAction="#Reestablecer" prefHeight="26.0" prefWidth="206.0" text="Reestablecer cambios" />
-      <CheckBox fx:id="edicionDeDatos" layoutX="5.0" layoutY="495.0" mnemonicParsing="false" onAction="#edicionDeDatos" prefHeight="31.0" prefWidth="270.0" text="Habilitar edicion de datos" AnchorPane.bottomAnchor="137.79999999999995" AnchorPane.leftAnchor="5.0" AnchorPane.rightAnchor="778.1999999999999" AnchorPane.topAnchor="495.0">
-         <font>
-            <Font size="14.0" />
-         </font>
-      </CheckBox>
+      <Separator layoutX="163.0" layoutY="384.0" prefHeight="26.0" prefWidth="292.0" />
+      <Button fx:id="btnReestablecer" layoutX="188.0" layoutY="523.0" mnemonicParsing="false" onAction="#reestablecer" prefHeight="42.0" prefWidth="158.0" text="Reestablecer cambios" />
+      <FlowPane layoutX="163.0" layoutY="93.0" prefHeight="151.0" prefWidth="292.0">
+         <children>
+            <VBox prefHeight="158.0" prefWidth="134.0">
+               <children>
+                  <Label prefHeight="38.0" prefWidth="162.0" text="Nombre: ">
+                     <font>
+                        <Font size="14.0" />
+                     </font>
+                  </Label>
+                  <Label prefHeight="38.0" prefWidth="113.0" text="compra Minima: ">
+                     <font>
+                        <Font size="14.0" />
+                     </font>
+                  </Label>
+                  <Label prefHeight="38.0" prefWidth="162.0" text="Incluye IVA: ">
+                     <font>
+                        <Font size="14.0" />
+                     </font>
+                  </Label>
+                  <Label prefHeight="38.0" prefWidth="162.0" text="Sitio Web">
+                     <font>
+                        <Font size="14.0" />
+                     </font>
+                  </Label>
+               </children>
+            </VBox>
+            <VBox prefHeight="158.0" prefWidth="154.0">
+               <children>
+                  <Label fx:id="txtNombre" prefHeight="38.0" prefWidth="162.0">
+                     <font>
+                        <Font size="14.0" />
+                     </font>
+                  </Label>
+                  <Label fx:id="txtCompraMinima" prefHeight="38.0" prefWidth="162.0">
+                     <font>
+                        <Font size="14.0" />
+                     </font>
+                  </Label>
+                  <Label fx:id="txtIncluyeIVA" prefHeight="38.0" prefWidth="162.0">
+                     <font>
+                        <Font size="14.0" />
+                     </font>
+                  </Label>
+                  <Label fx:id="txtSitioWeb" prefHeight="38.0" prefWidth="162.0">
+                     <font>
+                        <Font size="14.0" />
+                     </font>
+                  </Label>
+               </children>
+            </VBox>
+         </children>
+      </FlowPane>
+      <Button fx:id="btnEditarUnMercado" layoutX="163.0" layoutY="267.0" mnemonicParsing="false" onAction="#editarUnMercado" prefHeight="42.0" prefWidth="150.0" text="Editar Datos Mercado" />
+      <Button fx:id="btnAgregarProducto" layoutX="1057.0" layoutY="58.0" mnemonicParsing="false" onAction="#agregarProducto" prefHeight="31.0" prefWidth="36.0" text="+" />
    </children>
 </AnchorPane>

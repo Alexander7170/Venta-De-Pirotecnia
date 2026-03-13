@@ -4,113 +4,80 @@
  */
 package Controllers;
 
-import Controllers.Utilidades.UtilAlerta;
-import Models.Enums.EErroresExteriores;
-import Models.Enums.EEscenasUrl;
-import Models.NavejadorDeVistas;
-import Models.Sistemas;
-import Models.Vista;
-import java.io.IOException;
+import Enums.ESolucionesAExcepciones;
+import Enums.VistasURLS;
+import Exceptions.ParametroNuloException;
+import Models.AdministradorDePantallas;
+import Models.GestorDeControladores;
 import java.net.URL;
 import java.util.ResourceBundle;
 import javafx.fxml.FXML;
 import javafx.fxml.Initializable;
 import javafx.scene.control.Button;
-import javafx.stage.Stage;
+import Models.Interfaces.InyectableAdministradorDePantallas;
+import Models.Interfaces.InyectableControladoresInferiores;
+import javax.crypto.KEM;
 
 /**
  * FXML Controller class
  *
  * @author Alexander
  */
-public class VentanaPrincipalController implements Initializable {
+public class VentanaPrincipalController implements InyectableAdministradorDePantallas,Initializable, InyectableControladoresInferiores{
     @FXML
-    private Button btnVerMiMercaderia;
+    private Button btnIrAProductosGuardados;
     @FXML
-    private Button btnVerMercado;
+    private Button btnIrABusquedaDEProductos;
     @FXML
-    private Button btnEditarUnMercado;
+    private Button btnIrAGestionDeMercados;
     @FXML
     private Button btnSalir;
     @FXML
-    private Button btnGestionarProductosBases;
-    
-    private Vista vistaPrincipal;
-    private Vista vistaGestionPirotecnia;
-    private Vista vistaGestionMercado;
-    private Sistemas sistemas;
-    private NavejadorDeVistas navejador;
-    
-    @FXML
-    private void verMiMercaderia(){}
-    @FXML
-    private void verMercado(){}
-   
+    private Button btnIrAGestionDePirotecnias;
+    private GestionarMercadosController gestionarMercados;
+    private GestionarPirotecniaController gestionarPirotecnia;
+    private AdministradorDePantallas administradorDePantallas;
     
     @Override
     public void initialize(URL url, ResourceBundle rb) {
-        inicializarPantallas(); 
-    }
-    
-    @FXML
-    private void editarUnMercado(){
         
     }
     @FXML
-    private void salir(){
-        Stage stage = (Stage) this.btnSalir.getScene().getWindow();
-        stage.close();
+    private void irAProductosGuardados(){}
+    @FXML
+    private void irABusquedaDeProductos(){
+        this.administradorDePantallas.navegarEnVentanaPrincipal(VistasURLS.BUSQUEDA_DE_PRODUCTOS);
     }
     @FXML
-    private void gestionarProductosBases(){
-        GestionarPirotecniaController controlador = vistaGestionPirotecnia.getControlador();
-        controlador.configurarVentana(this.getSistemas().getSistemaPirotecnia(), this.getNavejador(), this.getVistaPrincipal());
-        controlador.setSistemaPirotecnia(this.getSistemas().getSistemaPirotecnia());
-        this.navejador.navegarA(vistaGestionPirotecnia);
-
+    private void irAGestionDeMercados(){
+        gestionarMercados.iniciarPreparativos(); 
+        this.administradorDePantallas.navegarEnVentanaPrincipal(VistasURLS.GESTIONAR_MERCADO);
+        
     }
-    private void inicializarPantallas(){
-        try {
-            this.vistaGestionPirotecnia = new Vista(EEscenasUrl.GESTIONAR_PIROTECNIA, this.getClass());
-            this.vistaGestionMercado = new Vista(EEscenasUrl.GESTIONAR_MERCADO, this.getClass());
-        } catch (IOException e) {
-            System.out.println(e.getMessage());
-            e.printStackTrace();
-            UtilAlerta.crearYMostrarAlertaError(EErroresExteriores.BUG, "Cargar Alguna Pantalla");
+    @FXML
+    private void irAGestionDePirotecnias(){/// IMPLEMENTAR TODOS LOS CONTROLADORES INFERIORES, DE MANERA QUE LOS SISTEMAS SE ACTUALIZAS JUNTO CON LAS LISTAS Y NO SE QUEDAN BUGUEADAS
+        gestionarPirotecnia.iniciarPreparativos();
+        this.administradorDePantallas.navegarEnVentanaPrincipal(VistasURLS.GESTIONAR_PIROTECNIA);
+    }
+    
+    @FXML
+    private void salir(){
+        this.administradorDePantallas.cerrarVentanaPrincipal();
+    }
+    @Override
+    public void inyectarAdministradorDePantallas(AdministradorDePantallas administradorDePantallas){
+        if(administradorDePantallas == null){
+            throw new ParametroNuloException("Administrador de pantallas");
         }
-
-    }
-    
-    public void configurarVentana(Sistemas sistemas, Vista vistaPrincipal, NavejadorDeVistas navejador){
-        this.configurarSistemas(sistemas);
-        this.configurarVistaPrincipal(vistaPrincipal);
-        this.configurarNavejador(navejador);
-    }
-    
-    private void configurarSistemas(Sistemas sistemas){
-        this.sistemas = sistemas;
-    }
-    public Sistemas getSistemas(){
-        return this.sistemas;
+        this.administradorDePantallas = administradorDePantallas;
     }
 
-    public Vista getVistaPrincipal() {
-        return this.vistaPrincipal;
+    @Override
+    public void inyectarControladores(GestorDeControladores gestor) {
+        gestionarMercados = gestor.getGestionarMercadosController();
+        gestionarPirotecnia = gestor.gestionarPirotecniaController();
     }
 
-    private void configurarVistaPrincipal(Vista vistaPrincipal) {
-        this.vistaPrincipal = vistaPrincipal;
-    }
-
-    private NavejadorDeVistas getNavejador() {
-        return navejador;
-    }
-
-    public void configurarNavejador(NavejadorDeVistas navejador) {
-        this.navejador = navejador;
-    }
-    
-    
     
     
 }

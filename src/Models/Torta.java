@@ -5,12 +5,13 @@
 package Models;
 
 import Exceptions.NumeroNegativoException;
-import Models.Enums.EMarcaFabricadoras;
-import Models.Enums.ETiposCondiciones;
-import Models.Enums.ETipoPirotecnia;
-import static Models.Enums.ETiposCondiciones.ALREDEDOR;
-import static Models.Enums.ETiposCondiciones.ES_MAYOR;
-import static Models.Enums.ETiposCondiciones.ES_MENOR;
+import Enums.EMarcaFabricadoras;
+import Enums.ESolucionesAExcepciones;
+import Enums.ETiposCondiciones;
+import Enums.ETipoPirotecnia;
+import static Enums.ETiposCondiciones.ALREDEDOR;
+import static Enums.ETiposCondiciones.ES_MAYOR;
+import static Enums.ETiposCondiciones.ES_MENOR;
 
 /**
  *
@@ -19,21 +20,19 @@ import static Models.Enums.ETiposCondiciones.ES_MENOR;
 public class Torta extends Pirotecnia{
     private int numeroTiros;
 
-    public Torta(int numeroTiros, EMarcaFabricadoras marcaFabricadora, String nombre, String id, ETipoPirotecnia tipoPirotecnia, String imgURL, double puntuacionCalidad)
-            throws IllegalArgumentException, NumeroNegativoException {
+    public Torta(int numeroTiros, EMarcaFabricadoras marcaFabricadora, String nombre, String id, ETipoPirotecnia tipoPirotecnia, String imgURL, double puntuacionCalidad){
         super(marcaFabricadora, nombre, id, tipoPirotecnia, imgURL, puntuacionCalidad);
-        this.numeroTiros = numeroTiros;
+        setNumeroTiros(numeroTiros);
     }
 
     public Torta() {
     }
-    
-    
+ 
     public int getNumeroTiros() {
         return numeroTiros;
     }
 
-    public void setNumeroTiros(int numeroTiros) throws NumeroNegativoException{
+    public void setNumeroTiros(int numeroTiros){
         if(numeroTiros < 0){
             throw new NumeroNegativoException("Numero tiros");
         }
@@ -49,8 +48,11 @@ public class Torta extends Pirotecnia{
     
     @Override
     public String toString(){
-        StringBuilder sb = new StringBuilder(super.toString());
-        sb.append("Numero de tiros: ").append(this.getNumeroTiros());
+        StringBuilder sb = new StringBuilder();
+        sb.append("Torta ");
+        sb.append(super.toString());
+        sb.append(this.getNumeroTiros()).append(" tiros. ");
+        sb.append("ID: ").append(super.getNumeroDeProducto());
         return sb.toString();
     }
     

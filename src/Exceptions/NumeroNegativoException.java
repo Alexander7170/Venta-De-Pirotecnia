@@ -4,14 +4,15 @@
  */
 package Exceptions;
 
+
 /**
  *
  * @author Alexander
  */
-public class NumeroNegativoException extends Exception{
+public class NumeroNegativoException extends RuntimeException{
 
     public NumeroNegativoException(String nombreCampoNegativo) {
-        super("Un campo tiene numeros negativos o es igual a 0 cuando deberia ser positivo. Nombre Campo incorrecto: "+ nombreCampoNegativo);
+        super("un numero es negativo y no se puede instanciar con un numero negativo. Representacion del numero: " + nombreCampoNegativo);
     }
     
 }

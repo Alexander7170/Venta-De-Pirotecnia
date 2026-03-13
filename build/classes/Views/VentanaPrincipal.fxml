@@ -5,34 +5,34 @@
 <?import javafx.scene.layout.AnchorPane?>
 <?import javafx.scene.text.Font?>
 
-<AnchorPane id="AnchorPane" prefHeight="663.0" prefWidth="1113.0" xmlns="http://javafx.com/javafx/25" xmlns:fx="http://javafx.com/fxml/1" fx:controller="Controllers.VentanaPrincipalController">
+<AnchorPane id="AnchorPane" prefHeight="700.0" prefWidth="1200.0" xmlns="http://javafx.com/javafx/25" xmlns:fx="http://javafx.com/fxml/1" fx:controller="Controllers.VentanaPrincipalController">
    <children>
-      <Button fx:id="btnVerMiMercaderia" layoutX="236.0" layoutY="117.0" mnemonicParsing="false" onAction="#verMiMercaderia" prefHeight="78.0" prefWidth="326.0" text=" Ver mi Mercaderia">
+      <Button fx:id="btnIrAProductosGuardados" layoutX="453.0" layoutY="113.0" mnemonicParsing="false" onAction="#irAProductosGuardados" prefHeight="78.0" prefWidth="326.0" text=" Ver mi Mercaderia">
          <font>
             <Font name="Mongolian Baiti" size="29.0" />
          </font>
       </Button>
-      <Label layoutX="181.0" layoutY="14.0" prefHeight="90.0" prefWidth="484.0" text="Gestion Pirotecnia">
+      <Label layoutX="374.0" layoutY="14.0" prefHeight="90.0" prefWidth="484.0" text="Gestion Pirotecnia">
          <font>
             <Font size="59.0" />
          </font>
       </Label>
-      <Button fx:id="btnEditarUnMercado" layoutX="236.0" layoutY="301.0" mnemonicParsing="false" onAction="#editarUnMercado" prefHeight="78.0" prefWidth="326.0" text="Editar un mercado">
+      <Button fx:id="btnIrAGestionDeMercados" layoutX="453.0" layoutY="295.0" mnemonicParsing="false" onAction="#irAGestionDeMercados" prefHeight="78.0" prefWidth="326.0" text="Gestionar Mercado">
          <font>
             <Font name="Mongolian Baiti" size="29.0" />
          </font>
       </Button>
-      <Button fx:id="btnSalir" layoutX="235.0" layoutY="386.0" mnemonicParsing="false" onAction="#salir" prefHeight="78.0" prefWidth="326.0" text="Salir">
+      <Button fx:id="btnSalir" layoutX="452.0" layoutY="380.0" mnemonicParsing="false" onAction="#salir" prefHeight="78.0" prefWidth="326.0" text="Salir">
          <font>
             <Font name="Mongolian Baiti" size="29.0" />
          </font>
       </Button>
-      <Button fx:id="btnGestionarProductosBases" layoutX="236.0" layoutY="472.0" mnemonicParsing="false" onAction="#gestionarProductosBases" prefHeight="78.0" prefWidth="326.0" text="Gestionar Productos Bases">
+      <Button fx:id="btnIrAGestionDePirotecnias" layoutX="453.0" layoutY="466.0" mnemonicParsing="false" onAction="#irAGestionDePirotecnias" prefHeight="78.0" prefWidth="326.0" text="Gestionar Pirotecnias">
          <font>
             <Font name="Mongolian Baiti" size="18.0" />
          </font>
       </Button>
-      <Button fx:id="btnVerMercado" layoutX="236.0" layoutY="211.0" mnemonicParsing="false" onAction="#verMercado" prefHeight="78.0" prefWidth="326.0" text="Ver mercado ">
+      <Button fx:id="btnIrABusquedaDEProductos" layoutX="453.0" layoutY="205.0" mnemonicParsing="false" onAction="#irABusquedaDeProductos" prefHeight="78.0" prefWidth="326.0" text="Buscar Productos">
          <font>
             <Font name="Mongolian Baiti" size="29.0" />
          </font>

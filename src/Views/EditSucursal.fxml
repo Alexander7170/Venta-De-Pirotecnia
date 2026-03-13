@@ -6,24 +6,28 @@
 <?import javafx.scene.control.TextField?>
 <?import javafx.scene.layout.AnchorPane?>
 
-<AnchorPane id="AnchorPane" prefHeight="437.0" prefWidth="448.0" xmlns="http://javafx.com/javafx/25" xmlns:fx="http://javafx.com/fxml/1" fx:controller="Controllers.EditSucursalController">
+<AnchorPane id="AnchorPane" fx:id="listaMinutos" prefHeight="532.0" prefWidth="622.0" xmlns="http://javafx.com/javafx/25" xmlns:fx="http://javafx.com/fxml/1" fx:controller="Controllers.EditSucursalController">
    <children>
-      <Button fx:id="btnCancelar" layoutX="40.0" layoutY="380.0" mnemonicParsing="false" onAction="#cancelar" prefHeight="40.0" prefWidth="90.0" text="Cancelar" />
-      <Button fx:id="btnGuardar" layoutX="326.0" layoutY="380.0" mnemonicParsing="false" onAction="#guardar" prefHeight="40.0" prefWidth="90.0" text="Guardar" />
-      <Label layoutX="159.0" layoutY="70.0" prefHeight="26.0" prefWidth="71.0" text="Ubicacion" />
-      <TextField fx:id="txtUbicacion" layoutX="85.0" layoutY="96.0" prefHeight="26.0" prefWidth="218.0" />
-      <Label layoutX="127.0" layoutY="146.0" prefHeight="26.0" prefWidth="136.0" text="Ciudad o zona del lugar" />
-      <TextField fx:id="txtZona" layoutX="85.0" layoutY="172.0" prefHeight="26.0" prefWidth="218.0" />
-      <Label layoutX="166.0" layoutY="210.0" prefHeight="26.0" prefWidth="58.0" text="Telefono" />
-      <TextField fx:id="txtTelefono" layoutX="85.0" layoutY="236.0" prefHeight="26.0" prefWidth="218.0" />
-      <ChoiceBox fx:id="horariosDS" layoutX="9.0" layoutY="303.0" prefHeight="26.0" prefWidth="129.0" />
-      <ChoiceBox fx:id="horariosFS" layoutX="156.0" layoutY="303.0" prefHeight="26.0" prefWidth="136.0" />
-      <ChoiceBox fx:id="horariosFeriados" layoutX="303.0" layoutY="303.0" prefHeight="26.0" prefWidth="136.0" />
-      <Label layoutX="9.0" layoutY="276.0" prefHeight="26.0" prefWidth="136.0" text="Horario Dias de semana" />
-      <Label layoutX="156.0" layoutY="276.0" prefHeight="26.0" prefWidth="136.0" text="Horario Fines de semana" />
-      <Label layoutX="311.0" layoutY="276.0" prefHeight="26.0" prefWidth="98.0" text="Horario Feriados" />
-      <Button fx:id="btnAgregarNuevoHorario" layoutX="156.0" layoutY="382.0" mnemonicParsing="false" onAction="#agregarNuevoHorario" prefHeight="34.0" prefWidth="147.0" text="Agregar nuevo horario" />
-      <Label layoutX="179.0" layoutY="7.0" prefHeight="26.0" prefWidth="31.0" text="ID" />
-      <TextField fx:id="txtId" layoutX="85.0" layoutY="33.0" prefHeight="26.0" prefWidth="218.0" />
+      <Button fx:id="btnCancelar" layoutX="11.0" layoutY="447.0" mnemonicParsing="false" onAction="#cancelar" prefHeight="40.0" prefWidth="90.0" text="Cancelar" />
+      <Button fx:id="btnGuardar" layoutX="141.0" layoutY="446.0" mnemonicParsing="false" onAction="#guardar" prefHeight="40.0" prefWidth="90.0" text="Guardar" />
+      <Button fx:id="btnGuardarHorario" layoutX="258.0" layoutY="425.0" mnemonicParsing="false" onAction="#guardarHorario" prefHeight="41.0" prefWidth="170.0" text="Guardar Horario Provicional" />
+      <Label layoutX="252.0" layoutY="303.0" prefHeight="40.0" prefWidth="183.0" text="Nuevo horario provicional" />
+      <Label layoutX="5.0" layoutY="219.0" prefHeight="26.0" prefWidth="136.0" text="Horario Dias de semana" />
+      <ChoiceBox fx:id="listaHorariosDS" layoutX="1.0" layoutY="245.0" prefHeight="26.0" prefWidth="143.0" />
+      <Label layoutX="1.0" layoutY="284.0" prefHeight="26.0" prefWidth="136.0" text="Horario Fines de semana" />
+      <ChoiceBox fx:id="listaHorariosFS" layoutX="1.0" layoutY="310.0" prefHeight="26.0" prefWidth="136.0" />
+      <Label layoutY="353.0" prefHeight="26.0" prefWidth="130.0" text="Horario Feriados" />
+      <ChoiceBox fx:id="listaHorariosFeriados" layoutY="379.0" prefHeight="26.0" prefWidth="145.0" />
+      <Label layoutX="16.0" layoutY="127.0" prefHeight="26.0" prefWidth="80.0" text="Telefono: " />
+      <TextField fx:id="txtTelefono" layoutX="120.0" layoutY="127.0" prefHeight="26.0" prefWidth="290.0" />
+      <Label layoutX="5.0" layoutY="166.0" prefHeight="26.0" prefWidth="136.0" text="Ciudad o zona del lugar: " />
+      <TextField fx:id="txtZona" layoutX="143.0" layoutY="166.0" prefHeight="26.0" prefWidth="218.0" />
+      <Label layoutX="13.0" layoutY="94.0" prefHeight="26.0" prefWidth="103.0" text="Ubicacion exacta : " />
+      <TextField fx:id="txtUbicacion" layoutX="123.0" layoutY="94.0" prefHeight="26.0" prefWidth="281.0" />
+      <TextField fx:id="txtHorarioInicio" layoutX="336.0" layoutY="346.0" prefHeight="25.0" prefWidth="50.0" />
+      <TextField fx:id="txtHorarioFin" layoutX="336.0" layoutY="379.0" prefHeight="25.0" prefWidth="50.0" />
+      <ChoiceBox fx:id="listaMarcas" layoutX="5.0" layoutY="37.0" prefWidth="150.0" />
+      <Label layoutX="252.0" layoutY="346.0" prefHeight="25.0" prefWidth="80.0" text="Inicio horario" />
+      <Label layoutX="260.0" layoutY="379.0" prefHeight="25.0" prefWidth="63.0" text="Fin horario" />
    </children>
 </AnchorPane>

@@ -1,0 +1,26 @@
+{
+  "8128ec99-6f80-4679-8654-9dc030e4b38c": {
+    "idMarca": "8128ec99-6f80-4679-8654-9dc030e4b38c",
+    "nombre": "Loli",
+    "sitioWeb": "www.lolera.comk",
+    "compraMinima": 200000,
+    "incluyeIVA": true,
+    "ClaseAbstracta": "Models.Marca"
+  },
+  "6cb15d1a-8678-498f-94a0-9445c66ae39c": {
+    "idMarca": "6cb15d1a-8678-498f-94a0-9445c66ae39c",
+    "nombre": "Felipe",
+    "sitioWeb": "www.laSaladaBarata.com",
+    "compraMinima": 0,
+    "incluyeIVA": true,
+    "ClaseAbstracta": "Models.Marca"
+  },
+  "69afd42b-7ef3-4aeb-83c6-91d5433014ef": {
+    "idMarca": "69afd42b-7ef3-4aeb-83c6-91d5433014ef",
+    "nombre": "Futurama",
+    "sitioWeb": "",
+    "compraMinima": 90000,
+    "incluyeIVA": false,
+    "ClaseAbstracta": "Models.Marca"
+  }
+}

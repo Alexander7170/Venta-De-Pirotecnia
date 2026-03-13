@@ -4,11 +4,11 @@
  */
 package Models;
 
-import Models.Interfaces.ComparablePorValor;
-import Exceptions.FormatoNumeroException;
+import Enums.ESolucionesAExcepciones;
+import Exceptions.ParametroNuloException;
 import Models.Interfaces.Identificable;
 import Models.Interfaces.SerializableJson;
-
+import java.util.UUID;
 /**
  *
  * @author Alexander
@@ -22,85 +22,73 @@ public class Sucursal implements Identificable, SerializableJson{
     private HorarioAtencion ds;
     private HorarioAtencion feriados;
     private String telefono;
-
-    public Sucursal(String ubicacion, String zona, String idMarca, HorarioAtencion fs, HorarioAtencion ds, HorarioAtencion feriados, String telefono) 
-    throws IllegalArgumentException{
-        this(ubicacion, zona, fs, ds, feriados, telefono);
-        this.idMarca = idMarca;
-    }
     
-    public Sucursal(String ubicacion, String zona, HorarioAtencion fs, HorarioAtencion ds, HorarioAtencion feriados, String telefono)
-            throws IllegalArgumentException{
+    public Sucursal(String ubicacion, String idMarca, String zona, HorarioAtencion fs, HorarioAtencion ds, HorarioAtencion feriados, String telefono){
         this.setUbicacion(ubicacion);
         this.setFs(fs);
         this.setDs(ds);
         this.setFeriados(feriados);
         this.setZona(zona);
         this.setTelefono(telefono);
-        this.idMarca = null;
+        this.setIdMarca(idMarca);
+        this.id = UUID.randomUUID().toString();
     }
 
     
     public void setFs(HorarioAtencion fs) throws IllegalArgumentException{
         if(fs == null){
-            throw new IllegalArgumentException("Error al setear el horario de atencion los fines de semana, el valor es nulo");
-        }
+            throw new ParametroNuloException("Fines de semana");        }
         else{
             this.fs = fs;
         }
     }
-    public void setDs(HorarioAtencion ds) throws IllegalArgumentException{
+    public void setDs(HorarioAtencion ds){
         if(ds == null){
-            throw new IllegalArgumentException("Error al setear el horario de atencion los dias de seman, el valor es nulo");
+            throw new ParametroNuloException("Dias de semana");
         }
         else{
             this.ds = ds;
         }
     }
-    public void setFeriados(HorarioAtencion feriados) throws IllegalArgumentException{
+    public void setFeriados(HorarioAtencion feriados){
         if(feriados == null){
-            throw new IllegalArgumentException("Error al setear el horario de atencion los feriados, es nulo");
+            throw new ParametroNuloException("Feriados");
         }
         else{
             this.feriados = feriados;
         }
     }
-    public void setTelefono(String telefono) throws IllegalArgumentException{
+    public void setTelefono(String telefono){
         if(telefono == null || telefono.isEmpty()){
-            throw new IllegalArgumentException("Error al setear el telefono, es nulo");
+            throw new ParametroNuloException("Telefono");
         }
         else{
             this.telefono = telefono;
         }
     }
+    public void setIdMarca(String idMarca){
+        if(idMarca == null || idMarca.isEmpty()){
+            throw new ParametroNuloException("idMarca");
+        }
+        else{
+            this.idMarca = idMarca;
+        }
+    }
     public void setUbicacion(String ubicacion) throws IllegalArgumentException{
         if(ubicacion == null || ubicacion.isEmpty()){
-            throw new IllegalArgumentException("Error al setear la ubicacion, es nulo");
+            throw new ParametroNuloException("Ubicacion");
         }
         else{
             this.ubicacion = ubicacion;
         }
     }
-    public void setIdMarca(String marca) throws IllegalArgumentException{
-        if(marca == null){
-            throw new IllegalArgumentException("Error al setear el id de la marca, es nulo");
-        }
-        else{
-            this.idMarca = marca;
-        }
-    }
-    
     public void setZona(String zona) throws IllegalArgumentException{
         if(zona == null || zona.isEmpty()){
-            throw new IllegalArgumentException("Error al setear la zona, es nulo");
+            throw new ParametroNuloException("Zona");
         }
         else{
             this.zona = zona;
         }
-    }
-
-    private String getId() {
-        return id;
     }
 
     public void setId(String id) {
@@ -145,18 +133,14 @@ public class Sucursal implements Identificable, SerializableJson{
     
 
     @Override
-    public String getIdentificador() {
-        return this.getId();
+    public String getId() {
+        return this.id;
     }
     @Override
     public String toString(){
         StringBuilder sb = new StringBuilder();
-        sb.append("Ubicacion: ").append(this.getUbicacion()).append("/n");
-        sb.append("Id Marca: ").append(this.getIdMarca());
-        sb.append("Dias Dias de Semana: ").append(this.getDs().toString()).append("/n");
-        sb.append("Horario Fines de Semana: ").append(this.getFs().toString()).append("/n");
-        sb.append("Horario Feriados: ").append(this.getFeriados().toString()).append("/n");
-        sb.append("Telefono: ").append(this.getTelefono()).append("/n");
+        sb.append(this.getUbicacion());
+        sb.append(" Telefono: ").append(this.getTelefono());
         return sb.toString();
     }
     @Override
@@ -164,7 +148,7 @@ public class Sucursal implements Identificable, SerializableJson{
         if(this == obj) return true;
         if(!(obj instanceof Sucursal))return false;
         Sucursal otro = (Sucursal) obj;
-        return otro.getUbicacion().equals(this.getUbicacion());
+        return otro.getId().equals(this.getId());
     }
     
 }

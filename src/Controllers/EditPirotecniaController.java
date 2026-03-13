@@ -4,12 +4,18 @@
  */
 package Controllers;
 
-import Controllers.Utilidades.UtilAlerta;
-import Exceptions.NumeroNegativoException;
-import Models.Enums.EErroresExteriores;
-import Models.Enums.EMarcaFabricadoras;
-import Models.Enums.ETipoPirotecnia;
-import static Models.Enums.ETipoPirotecnia.TORTAS;
+import Utilidades.UtilAlerta;
+import Enums.ErroresPosiblesPorUsuario;
+import Enums.EMarcaFabricadoras;
+import Enums.ETipoPirotecnia;
+import static Enums.ETipoPirotecnia.TORTAS;
+import Exceptions.ObjetoInexistenteEnSistemaException;
+import Exceptions.ParametroNuloException;
+import Models.AdministradorDePantallas;
+import Models.InputChoiBoxUsuario;
+import Models.InputTextoNumericoUsuario;
+import Models.InputTextoUsuario;
+import Models.Interfaces.InyectableAdministradorDePantallas;
 import Models.Pirotecnia;
 import Models.Torta;
 import java.net.URL;
@@ -22,22 +28,24 @@ import javafx.scene.control.ChoiceBox;
 import javafx.scene.control.Label;
 import javafx.scene.control.TextField;
 import javafx.stage.Stage;
+import Models.Interfaces.esEditDeObjecto;
+import Models.ListaDeInputsDatos;
 
 /**
  * FXML Controller class
  *
  * @author Alexander
  */
-public class EditPirotecniaController implements Initializable {
+public class EditPirotecniaController implements Initializable,esEditDeObjecto<Pirotecnia>, InyectableAdministradorDePantallas{
     
     @FXML
     private Button btnGuardar;
     @FXML
     private Button btnCancelar;
     @FXML
-    private ChoiceBox<ETipoPirotecnia> tiposPirotecnias;
+    private ChoiceBox<ETipoPirotecnia> listaTiposPirotecnias;
     @FXML
-    private ChoiceBox<EMarcaFabricadoras> marcasFabricadoras;
+    private ChoiceBox<EMarcaFabricadoras> listaMarcasFabricadoras;
     @FXML
     private TextField txtNumeroTiros;
     @FXML
@@ -50,16 +58,30 @@ public class EditPirotecniaController implements Initializable {
     private TextField txtPuntuacionCalidad;
     @FXML
     private Label labelNumeroTiros;
-    private Pirotecnia pirotecnia;
-    
+    private Pirotecnia modeloPirotecnia;
+    private AdministradorDePantallas AdministradorDePantallas;
+    private ListaDeInputsDatos listaInputUsuario;
     @Override
     public void initialize(URL url, ResourceBundle rb) {
-        tiposPirotecnias.getItems().addAll(ETipoPirotecnia.values());
-        marcasFabricadoras.getItems().addAll(EMarcaFabricadoras.values());
-        labelNumeroTiros.setVisible(false);
-        txtNumeroTiros.setVisible(false);
-        tiposPirotecnias.setOnAction(e->{
-            if(tiposPirotecnias.getValue() == ETipoPirotecnia.TORTAS){
+        this.listaInputUsuario = new ListaDeInputsDatos();
+        InputChoiBoxUsuario inputMarcasFabricadoras = new InputChoiBoxUsuario(listaMarcasFabricadoras, false);
+        InputTextoUsuario inputId = new InputTextoUsuario(txtId, false);
+        InputTextoUsuario inputNombre = new InputTextoUsuario(txtNombre, false);
+        InputTextoNumericoUsuario inputNumeroTiros = new InputTextoNumericoUsuario(txtNumeroTiros, false, false, false);
+        InputTextoUsuario inputImagen = new InputTextoUsuario(txtImagen, true);
+        InputTextoNumericoUsuario inputPuntuacionCalidad = new InputTextoNumericoUsuario(txtPuntuacionCalidad, false, true, true);
+        InputChoiBoxUsuario inputTipoPirotecnia = new InputChoiBoxUsuario(listaTiposPirotecnias, false);
+        listaInputUsuario.agregarInputUsuarioALista(inputImagen);
+        listaInputUsuario.agregarInputUsuarioALista(inputNumeroTiros);
+        listaInputUsuario.agregarInputUsuarioALista(inputNombre);
+        listaInputUsuario.agregarInputUsuarioALista(inputId);
+        listaInputUsuario.agregarInputUsuarioALista(inputPuntuacionCalidad);
+        listaInputUsuario.agregarInputUsuarioALista(inputTipoPirotecnia);
+        listaInputUsuario.agregarInputUsuarioALista(inputMarcasFabricadoras);
+        listaTiposPirotecnias.getItems().addAll(ETipoPirotecnia.values());
+        listaMarcasFabricadoras.getItems().addAll(EMarcaFabricadoras.values());
+        listaTiposPirotecnias.setOnAction(e->{
+            if(listaTiposPirotecnias.getValue() == ETipoPirotecnia.TORTAS){
                 txtNumeroTiros.setVisible(true);
                 labelNumeroTiros.setVisible(true);
             }
@@ -73,102 +95,83 @@ public class EditPirotecniaController implements Initializable {
     
     @FXML
     private void guardar(){
-        String nombre = txtNombre.getText();
-        String id = txtId.getText();
-        String imagen = txtImagen.getText();
-        EMarcaFabricadoras marcaFabricadora = marcasFabricadoras.getValue();
-        ETipoPirotecnia tipoPirotecnia = tiposPirotecnias.getValue();
-        String nombreCampoIncompleto = null;
-        String nombreCampoConCaracteres = null;
-        String SPuntuacionCalidad = this.txtPuntuacionCalidad.getText();
-        if(nombre.isEmpty()){
-            nombreCampoIncompleto = "Nombre";
-        }
-        else if(id.isEmpty()){
-            nombreCampoIncompleto = "Id";
-        }
-        else if(imagen.isEmpty()){
-            nombreCampoIncompleto = "Imagen";
-        }
-        else if(marcaFabricadora == null){
-            nombreCampoIncompleto = "Marca fabricadora";
-        }
-        else if(tipoPirotecnia == null){
-            nombreCampoIncompleto = "Tipo pirotecnia";
-        }
-        else if(SPuntuacionCalidad.isEmpty() ){
-            nombreCampoIncompleto = "Puntuacion Calidad";
-            
-        }
-        else if(!SPuntuacionCalidad.matches(("-?\\d+(\\.\\d+)?"))){
-            nombreCampoConCaracteres = "Puntuacion Calidad";
-        }
-        else{
-            try {
-                double puntuacionCalidad = Double.parseDouble(SPuntuacionCalidad);
-                switch (tipoPirotecnia) {
-                    case TORTAS:
-                        String SNumeroTiros = this.txtNumeroTiros.getText();
-                        if(SNumeroTiros.isEmpty()){
-                            nombreCampoIncompleto = "Numero tiros";
-                        }
-                        else if(!SNumeroTiros.matches("-?\\d+")){
-                            nombreCampoConCaracteres = "Numero tiros";
-                        }
-                        else{
-                            int numeroTiros = Integer.parseInt(SNumeroTiros);
-                            this.pirotecnia = new Torta(numeroTiros, marcaFabricadora, nombre, id, tipoPirotecnia, imagen,puntuacionCalidad);
-                        }
-                        break;
-                    default:
-                        UtilAlerta.crearYMostrarAlertaError(EErroresExteriores.BUG, "Guardar Pirotecnia");
-                }
-                
-            }catch (NumeroNegativoException e) {
-                UtilAlerta.crearYMostrarAlertaError(EErroresExteriores.NUMERO_NEGATIVO, e.getMessage());
+        boolean sePuedeCrearPirotecnia = listaInputUsuario.verificarTodosLosDatosMenos(txtNumeroTiros.getId());
+        if(listaTiposPirotecnias.getValue() == ETipoPirotecnia.TORTAS){
+            if(listaInputUsuario.verificarSoloUnDato(txtNumeroTiros.getId()) == false){
+                sePuedeCrearPirotecnia = false;
             }
         }
-        if (nombreCampoIncompleto != null){
-            UtilAlerta.crearYMostrarAlertaError(EErroresExteriores.CAMPO_INCOMPLETO, nombreCampoIncompleto );
-        }
-        else if(nombreCampoConCaracteres != null){
-            UtilAlerta.crearYMostrarAlertaError(EErroresExteriores.CAMPO_CON_CARACTERES, nombreCampoConCaracteres);
-        }
-        else{
+        if(sePuedeCrearPirotecnia){
+            this.modeloPirotecnia = new Torta(Integer.parseInt(txtNumeroTiros.getText()), listaMarcasFabricadoras.getValue(),txtNombre.getText(), txtId.getText(), listaTiposPirotecnias.getValue(), txtImagen.getText(), Double.parseDouble(txtPuntuacionCalidad.getText()));
             this.cancelar();
         }
     }
     
     @FXML
     private void cancelar(){
-        Stage estaVentana = (Stage)this.btnCancelar.getScene().getWindow();
-        estaVentana.close();
+        this.AdministradorDePantallas.cerrarVentanaModal();
     }
 
-    public Pirotecnia getPirotecnia() {
-        return pirotecnia;
+    @Override
+    public Pirotecnia getModelo() {
+        return this.modeloPirotecnia;
     }
-
-    public void setPirotecnia(Pirotecnia pirotecnia) {
-        if(pirotecnia != null){
-            this.pirotecnia = pirotecnia;
-            txtId.setText(this.getPirotecnia().getId());
-            txtImagen.setText(this.getPirotecnia().getImgURL());
-            txtNombre.setText(this.getPirotecnia().getNombre());
-            this.marcasFabricadoras.setValue(this.pirotecnia.getMarcaFabricadora());
-            this.txtPuntuacionCalidad.setText(String.valueOf(this.getPirotecnia().getPuntuacionCalidad()));
-            this.tiposPirotecnias.setValue(this.pirotecnia.getTipoPirotecnia());
-            switch (this.tiposPirotecnias.getValue()) {
-                case TORTAS:
-                    Torta torta = (Torta)this.getPirotecnia();
-                    this.txtNumeroTiros.setText(String.valueOf(torta.getNumeroTiros()));
-                    break;
-                default:
-                    Alert alerta = UtilAlerta.crearAlerta("Lo siento, esta parte de codigo no se ha programado, intente mas tarde", Alert.AlertType.INFORMATION);
-                    alerta.showAndWait();
-            }
+    @Override
+    public void inyectarModelo(Pirotecnia pirotecnia) {
+        if(pirotecnia == null){
+            throw new ParametroNuloException("La pirotecnia a intectar no puede ser nula");
         }
-        
+        this.modeloPirotecnia = pirotecnia;
+        cargarModeloAFormulario();
     }
-        
+
+    @Override
+    public void cargarModeloAFormulario() {
+        if(this.getModelo() == null){
+           throw new ObjetoInexistenteEnSistemaException("Modelo a cargar");
+        }
+        else{
+            txtId.setText(modeloPirotecnia.getNumeroDeProducto());
+            txtImagen.setText(modeloPirotecnia.getImgURL());
+            txtNombre.setText(modeloPirotecnia.getNombre());
+            txtPuntuacionCalidad.setText(String.valueOf(modeloPirotecnia.getPuntuacionCalidad()));
+            listaMarcasFabricadoras.setValue(modeloPirotecnia.getMarcaFabricadora());
+            listaTiposPirotecnias.setValue(modeloPirotecnia.getTipoPirotecnia());
+            if(modeloPirotecnia.getTipoPirotecnia() == TORTAS){
+                Torta torta = (Torta)modeloPirotecnia;
+                txtNumeroTiros.setText(String.valueOf(torta.getNumeroTiros()));
+            }
+            txtId.setDisable(true);
+            listaMarcasFabricadoras.setDisable(true);
+        }
+    }
+
+    @Override
+    public void inyectarAdministradorDePantallas(AdministradorDePantallas administradorDePantallas) {
+        if(administradorDePantallas == null){
+            throw new ParametroNuloException("El administrador de pantallas no puede ser nulo");
+        }
+        this.AdministradorDePantallas = administradorDePantallas;
+    }
+    public void iniciarPreparativos(){
+        modeloPirotecnia = null;
+        limpiarFormulario();
+        listaInputUsuario.resetearMensajesInputInvalido();
+    }
+
+    @Override
+    public void limpiarFormulario() {
+        txtId.setText("");
+        txtImagen.setText("");
+        txtNombre.setText("");
+        txtNumeroTiros.setText("");
+        txtPuntuacionCalidad.setText("");
+        listaMarcasFabricadoras.setValue(null);
+        listaTiposPirotecnias.setValue(null);
+        txtId.setDisable(false);
+        listaMarcasFabricadoras.setDisable(false);
+    }
+    
+    
+    
 }

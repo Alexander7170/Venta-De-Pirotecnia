@@ -4,16 +4,13 @@
  */
 package Models;
 
-import Models.Enums.ETipoItem;
-
-
 /**
  *
  * @author Alexander
  */
 public class SistemaMarcas extends SistemaBase<Marca>{
     public SistemaMarcas() {
-        super(Marca.class,"Datos_Marcas.json", ETipoItem.MARCA);
+        super(Marca.class,"Datos_Marcas.json", "Marca");
     }
 
 }

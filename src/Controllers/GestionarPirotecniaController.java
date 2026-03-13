@@ -4,15 +4,15 @@
  */
 package Controllers;
 
-import Controllers.Utilidades.UtilAlerta;
-import Exceptions.ItemRepetidoException;
-import Models.Enums.EErroresExteriores;
+import Enums.ErroresPosiblesPorUsuario;
+import Utilidades.UtilAlerta;
 import Models.Pirotecnia;
 import Models.SistemaPirotecnia;
-import Models.Enums.EEscenasUrl;
-import Models.NavejadorDeVistas;
-import Models.Vista;
-import java.io.IOException;
+import Enums.VistasURLS;
+import Exceptions.ParametroNuloException;
+import Models.AdministradorDePantallas;
+import Models.GestorDeControladores;
+import Models.Interfaces.InyectableSistemas;
 import java.net.URL;
 import java.util.Optional;
 import java.util.ResourceBundle;
@@ -22,146 +22,175 @@ import javafx.scene.control.Alert;
 import javafx.scene.control.Button;
 import javafx.scene.control.ButtonType;
 import javafx.scene.control.ListView;
+import Models.Interfaces.InyectableAdministradorDePantallas;
+import Models.Interfaces.InyectableControladoresInferiores;
+import Models.Producto;
+import Models.SistemaProductos;
+import Models.Sistemas;
+import Models.Interfaces.TienePreparativos;
 
 /**
  * FXML Controller class
  *
  * @author Alexander
  */
-public class GestionarPirotecniaController implements Initializable {
+public class GestionarPirotecniaController implements Initializable, InyectableAdministradorDePantallas, InyectableSistemas, InyectableControladoresInferiores, TienePreparativos{
 
-    @FXML
-    private Button btnAgregar;
-    @FXML
-    private Button btnModificar;
-    @FXML
-    private Button btnEliminar;
-    @FXML
-    private ListView<Pirotecnia> listaPirotecnia;
-    @FXML
-    private Button btnVolver;
-    
+    @FXML private Button btnAgregar;
+    @FXML private Button btnModificar;
+    @FXML private Button btnEliminar;
+    @FXML private ListView<Pirotecnia> listaPirotecnia;
+    @FXML private Button btnVolver;
+    @FXML private Button btnGuardarCambios;
+    @FXML private Button btnCrearProducto;
     private SistemaPirotecnia sistemaPirotecnia;
-    private Vista vistaAnterior;
-    private NavejadorDeVistas navejador;
-    
+    private SistemaProductos sistemaProductos;
+    private AdministradorDePantallas administradorDePantallas;
+    private EditPirotecniaController editPirotecnia;
+    private EditProductoController editProducto;
+    private boolean guardoCambios;
     @Override
     public void initialize(URL url, ResourceBundle rb) {
-        
-    }
-    
-    public void configurarVentana(SistemaPirotecnia sistemaPirotecnia, NavejadorDeVistas navejador, Vista vistaAnterior){
-        this.setSistemaPirotecnia(sistemaPirotecnia);
-        this.setNavejador(navejador);
-        this.setVistaAnterior(vistaAnterior);
+        this.guardoCambios = true;
+        listaPirotecnia.getSelectionModel().selectedItemProperty().addListener((obs,viejoValor,nuevoValor)->{
+            if(nuevoValor != null){
+                this.habilitarBotonos();
+            }
+            else{
+                this.deshabilitarBotones();
+            }
+        });
     }
     
     @FXML
     private void agregar(){
-        Pirotecnia p = this.navejarAEditPirotecnia(null);
-        if(p != null){
-            try {
-                this.getSistemaPirotecnia().agregar(p);
-                this.refrescarListaPirotecnia();
-            } catch (ItemRepetidoException e) {
-                Alert alerta = UtilAlerta.crearAlerta(e.getMessage(), Alert.AlertType.ERROR);
-                alerta.showAndWait();
-            }catch (RuntimeException e) {
-                UtilAlerta.crearYMostrarAlertaError(EErroresExteriores.BUG, "Agregar una pirotecnia");
-                System.out.println(e.getMessage());
-                e.printStackTrace();
-            }
+        editPirotecnia.iniciarPreparativos();
+        this.administradorDePantallas.navegarAVentanaModal(VistasURLS.EDIT_PIROTECNIA);
+        Pirotecnia pirotecniaNueva = editPirotecnia.getModelo();
+        if(pirotecniaNueva != null){
+            this.sistemaPirotecnia.agregar(pirotecniaNueva);
+            this.refrescarListaPirotecnia();
+            this.guardoCambios = false;
         }
     }
     @FXML
     private void modificar(){
-        Pirotecnia viejaPirotecnia = listaPirotecnia.getSelectionModel().getSelectedItem();
-        try {
-            if(viejaPirotecnia == null){
-                UtilAlerta.crearYMostrarAlertaError(EErroresExteriores.NO_SELECCIONO_ITEM, "Pirotecnia a modificar");
-            }
-            else{
-             Pirotecnia nuevaPirotecnia = this.navejarAEditPirotecnia(viejaPirotecnia);
-             this.getSistemaPirotecnia().modificar(viejaPirotecnia, nuevaPirotecnia);
-             this.refrescarListaPirotecnia();
-            }
-        }
-        catch(ItemRepetidoException e){
-            UtilAlerta.crearYMostrarAlertaError(EErroresExteriores.ITEM_REPETIDO, "una pirotecnia");
-            e.printStackTrace();
-        }
-        catch(RuntimeException e){
-            UtilAlerta.crearYMostrarAlertaError(EErroresExteriores.BUG, "Modificar una pirotecnia");
-            e.printStackTrace();
-        }
+        Pirotecnia viejaPirotecnia = this.getPirotecniaSeleecionada();
+        editPirotecnia.iniciarPreparativos();
+        editPirotecnia.inyectarModelo(viejaPirotecnia);
+        editPirotecnia.cargarModeloAFormulario();
+        administradorDePantallas.navegarAVentanaModal(VistasURLS.EDIT_PIROTECNIA);
+        Pirotecnia nuevaPirotecnia = editPirotecnia.getModelo();
+        this.sistemaPirotecnia.modificar(viejaPirotecnia, nuevaPirotecnia);
+        this.refrescarListaPirotecnia();
+        this.guardoCambios = false;
     }
     @FXML
     private void eliminar(){
-        Pirotecnia p = listaPirotecnia.getSelectionModel().getSelectedItem();
-        if(p == null){
-            UtilAlerta.crearYMostrarAlertaError(EErroresExteriores.NO_SELECCIONO_ITEM, "Pirotecnia a eliminar");
-        }
-        else{
-            Alert alerta = UtilAlerta.crearAlerta("Estas seguro que quieres eliminar: "+ p.toString(), Alert.AlertType.CONFIRMATION);
-            Optional<ButtonType> unBoton = alerta.showAndWait();
-            if(unBoton.isPresent() && unBoton.get() == ButtonType.OK){
-                try{
-                    this.getSistemaPirotecnia().eliminar(p);
-                    this.refrescarListaPirotecnia();
-                } catch (RuntimeException e) {
-                    UtilAlerta.crearYMostrarAlertaError(EErroresExteriores.BUG, "Eliminar una pirotecnia");
-                    System.out.println(e.getMessage());
-                    e.printStackTrace();
-                }
-            }
-        }
+        Pirotecnia p = getPirotecniaSeleecionada();
+        this.sistemaPirotecnia.eliminar(p);
+        this.sistemaProductos.eliminarProductosdeUna(p);
+        this.refrescarListaPirotecnia();
+        this.guardoCambios = false;
     }
     @FXML
     private void volver(){
-        this.getNavejador().navegarA(vistaAnterior);
+        if(!guardoCambios){
+            Alert alerta =UtilAlerta.crearAlerta("Es posible que se pierdan algunos cambios. Desea guardar los cambios? ", Alert.AlertType.CONFIRMATION);
+            Optional<ButtonType> unBoton = alerta.showAndWait();
+            if(unBoton.isPresent() && unBoton.get() == ButtonType.OK){
+                guardarCambios();
+            }
+            else{
+                reestableces();
+            }
+        }
+        this.administradorDePantallas.retrocederAtras();
+        
+       
+    }
+    private void reestableces(){
+        this.sistemaPirotecnia.cargarDatosDeArchivoAMapa();
+        this.sistemaProductos.cargarDatosDeArchivoAMapa();
     }
     
-    private Pirotecnia navejarAEditPirotecnia(Pirotecnia p){
-        Pirotecnia resultado = null;
-        try {
-            Vista editPirotecnia = new Vista(EEscenasUrl.EDIT_PIROTECNIA, this.getClass());
-            EditPirotecniaController controladorEditPirotecnia = editPirotecnia.getControlador();
-            controladorEditPirotecnia.setPirotecnia(p);
-            this.getNavejador().navejarANuevaVentana(editPirotecnia, "Edicion pírotecnia");
-            resultado = controladorEditPirotecnia.getPirotecnia();
-        } catch (IOException e) {
-            System.out.println(e.getMessage());
-            e.printStackTrace();
+    @FXML
+    private void crearProducto(){
+        editProducto.iniciarPreparativos();
+        editProducto.inyectarModeloPirotecnia(getPirotecniaSeleecionada());
+        administradorDePantallas.navegarAVentanaModal(VistasURLS.EDIT_PRODUCTO);
+        Producto nuevoProducto = editProducto.getModelo();
+        if(nuevoProducto != null){
+            if(sistemaProductos.existeYa(nuevoProducto)){
+                UtilAlerta.crearYMostrarAlertaError(ErroresPosiblesPorUsuario.ITEM_REPETIDO, "Ya existe");
+            }
+            else{
+               sistemaProductos.agregar(nuevoProducto); 
+               guardoCambios = false;
+            }
+            
         }
-        return resultado;
-        
+    }
+    @FXML
+    private void guardarCambios(){
+        this.sistemaPirotecnia.guardarCambios();
+        this.sistemaProductos.guardarCambios();
+        guardoCambios = true;
     }
     
     private void refrescarListaPirotecnia(){
-        this.listaPirotecnia.getItems().setAll(this.sistemaPirotecnia.getMapa().values());
-    }
-
-    public SistemaPirotecnia getSistemaPirotecnia() {
-        return sistemaPirotecnia;
-    }
-
-    public void setSistemaPirotecnia(SistemaPirotecnia sistemaPirotecnia) {
-        this.sistemaPirotecnia = sistemaPirotecnia;
-    }
-
-    public NavejadorDeVistas getNavejador() {
-        return navejador;
-    }
-
-    public void setNavejador(NavejadorDeVistas navejador) {
-        this.navejador = navejador;
+        this.listaPirotecnia.getItems().setAll(sistemaPirotecnia.getDatosDelSistema());
     }
     
-    public Vista getVistaAnterior() {
-        return vistaAnterior;
+    private Pirotecnia getPirotecniaSeleecionada(){
+        return listaPirotecnia.getSelectionModel().getSelectedItem();
+    }
+    private void habilitarBotonos(){
+        this.btnCrearProducto.setDisable(false);
+        btnEliminar.setDisable(false);
+        btnModificar.setDisable(false);
+    }
+    private void deshabilitarBotones(){
+        this.btnCrearProducto.setDisable(true);
+        btnEliminar.setDisable(true);
+        btnModificar.setDisable(true);
+    }
+    
+
+    @Override
+    public void inyectarAdministradorDePantallas(AdministradorDePantallas administradorDePantallas) {
+        if(administradorDePantallas == null){
+            throw new ParametroNuloException("Administrador de pantalas" );
+        }
+        this.administradorDePantallas = administradorDePantallas;
     }
 
-    private void setVistaAnterior(Vista vistaAnterior) {
-        this.vistaAnterior = vistaAnterior;
+    @Override
+    public void inyectarSistemas(Sistemas sistemas) {
+        if(sistemas == null){
+                throw new ParametroNuloException("Sistemas");
+            }
+        else{
+            this.sistemaPirotecnia = sistemas.getSistemaPirotecnia();
+            refrescarListaPirotecnia();
+            this.sistemaProductos = sistemas.getSistemaProductos();
+        }
     }
+
+    @Override
+    public void inyectarControladores(GestorDeControladores gestor) {
+        this.editPirotecnia = gestor.getEditPirotecniaController();
+        this.editProducto = gestor.getEditProductoController();
+    }
+
+    @Override
+    public void iniciarPreparativos() {
+        this.guardoCambios = true;
+        this.deshabilitarBotones();
+        this.refrescarListaPirotecnia();
+    }
+    
+    
+    
+    
 }

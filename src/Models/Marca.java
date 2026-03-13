@@ -4,9 +4,12 @@
  */
 package Models;
 
+import Enums.ESolucionesAExcepciones;
 import Models.Interfaces.SerializableJson;
 import Exceptions.NumeroNegativoException;
+import Exceptions.ParametroNuloException;
 import Models.Interfaces.Identificable;
+import java.util.UUID;
 
 /**
  *
@@ -19,54 +22,43 @@ public class Marca implements SerializableJson, Identificable{
     private String sitioWeb;
     private int compraMinima;
     private boolean incluyeIVA;
-
-    public Marca(String nombre, String idMarca, int compraMinima, boolean incluyeIVA)
-            throws IllegalArgumentException, NumeroNegativoException{
+    
+    public Marca(String nombre, String sitioWeb,int compraMinima, boolean incluyeIVA){
+        this(UUID.randomUUID().toString(), nombre, sitioWeb, compraMinima, incluyeIVA);
+    }
+    public Marca(String id, String nombre, String sitioWeb,int compraMinima, boolean incluyeIVA){
         this.setNombre(nombre);
-        this.setIdMarca(idMarca);
+        this.idMarca = id;
         this.setCompraMinima(compraMinima);
-        this.sitioWeb = null;
+        this.setSitioWeb(sitioWeb);
         this.incluyeIVA = incluyeIVA;
     }
-    public Marca(String nombre, String sitioWeb, String idMarca, int compraMinima, boolean incluyeIVA)
-            throws IllegalArgumentException, NumeroNegativoException{
-        this(nombre, idMarca, compraMinima, incluyeIVA);
-        this.sitioWeb = sitioWeb;
-    }
-    
     public Marca(){}
-    
-    public String getNombre() {
-        return nombre;
-    }
 
-    public String getIdMarca() {
-        return idMarca;
-    }
-
-    public void setIdMarca(String idMarca) throws IllegalArgumentException{
-        if(idMarca == null || idMarca.isEmpty()){
-            throw new IllegalArgumentException("EL id es nulo o esta vacio");
-        }
-        else{
-            this.idMarca = idMarca;
-        }
-    }
     public String getSitioWeb() {
         return sitioWeb;
     }
-    public void setNombre(String nombre) throws IllegalArgumentException{
+    public void setNombre(String nombre){
         if(nombre == null || nombre.isEmpty())
-            throw new IllegalArgumentException("El nombre es nulo o esta vacio");
+            throw new ParametroNuloException("Nombre marca");
         else{
             this.nombre = nombre;
         }
     }
+    public void setID(String id){
+        if(id == null || id.isEmpty()){
+            throw new ParametroNuloException("ID marca");
+        }
+        else{
+            UUID.fromString(id);
+            this.idMarca = id;
+        }
+    }
 
     
-    public void setSitioWeb(String sitioWeb) throws IllegalArgumentException{
+    public void setSitioWeb(String sitioWeb) {
         if(sitioWeb == null){
-            throw new IllegalArgumentException("El sitio web es nulo");
+            throw new ParametroNuloException("Sitio web");
         }
         else{
             this.sitioWeb = sitioWeb;
@@ -76,7 +68,7 @@ public class Marca implements SerializableJson, Identificable{
         return compraMinima;
     }
 
-    public void setCompraMinima(int compraMinima) throws NumeroNegativoException{
+    public void setCompraMinima(int compraMinima){
         if(compraMinima < 0){
             throw new NumeroNegativoException("Compra minima");
         }
@@ -85,17 +77,25 @@ public class Marca implements SerializableJson, Identificable{
         }
     }
 
+    public void setIncluyeIva(boolean incluyeIva){
+        this.incluyeIVA = incluyeIva;
+    }
     public boolean incluyeIVA() {
         return incluyeIVA;
     }
+    
+    public String getNombre() {
+        return nombre;
+    }
+
+    public String getIdMarca() {
+        return idMarca;
+    }
 
     @Override
-    public String getIdentificador() {
-        return this.getIdMarca();
+    public String getId() {
+        return idMarca;
     }
-    
-    
-
     @Override
     public String getNombreClase() {
         return this.getClass().getCanonicalName();
@@ -103,10 +103,7 @@ public class Marca implements SerializableJson, Identificable{
     @Override
     public String toString(){
         StringBuilder sb = new StringBuilder();
-        sb.append("Id: ").append(this.getIdMarca()).append(Marca.separador);
-        sb.append("Nombre: ").append(this.getNombre()).append(Marca.separador);
-        sb.append("Sitio Web: : ").append(this.getSitioWeb()).append(Marca.separador);
-        sb.append("Compra minima: ").append(this.getCompraMinima());
+        sb.append(this.getNombre());
         return sb.toString();
     }
     @Override

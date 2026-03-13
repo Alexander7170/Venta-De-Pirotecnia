@@ -1,0 +1,62 @@
+{
+  "c2a8daf8-fdfe-4f09-9a64-9dac8e24385c": {
+    "ubicacion": "Iguazu  213",
+    "id": "c2a8daf8-fdfe-4f09-9a64-9dac8e24385c",
+    "zona": "pompeya",
+    "idMarca": "8128ec99-6f80-4679-8654-9dc030e4b38c",
+    "fs": {
+      "desde": "12:00",
+      "hasta": "15:00"
+    },
+    "ds": {
+      "desde": "12:00",
+      "hasta": "15:00"
+    },
+    "feriados": {
+      "desde": "12:00",
+      "hasta": "15:00"
+    },
+    "telefono": "112536564",
+    "ClaseAbstracta": "Models.Sucursal"
+  },
+  "1dfa55a2-f0f7-463e-a8f4-9c2d50e8bbe4": {
+    "ubicacion": "rivadavia 221",
+    "id": "1dfa55a2-f0f7-463e-a8f4-9c2d50e8bbe4",
+    "zona": "budge",
+    "idMarca": "8128ec99-6f80-4679-8654-9dc030e4b38c",
+    "fs": {
+      "desde": "10:00",
+      "hasta": "18:00"
+    },
+    "ds": {
+      "desde": "08:00",
+      "hasta": "21:00"
+    },
+    "feriados": {
+      "desde": "09:00",
+      "hasta": "18:00"
+    },
+    "telefono": "4770212412",
+    "ClaseAbstracta": "Models.Sucursal"
+  },
+  "6ae41a72-8eff-4d39-b99d-c9b86a206af4": {
+    "ubicacion": "Modick 342",
+    "id": "69360a74-2fbb-4099-9369-fe6e6c6e9f4a",
+    "zona": "Caballito",
+    "idMarca": "69afd42b-7ef3-4aeb-83c6-91d5433014ef",
+    "fs": {
+      "desde": "08:00",
+      "hasta": "18:00"
+    },
+    "ds": {
+      "desde": "08:00",
+      "hasta": "21:00"
+    },
+    "feriados": {
+      "desde": "10:00",
+      "hasta": "18:00"
+    },
+    "telefono": "11526535",
+    "ClaseAbstracta": "Models.Sucursal"
+  }
+}

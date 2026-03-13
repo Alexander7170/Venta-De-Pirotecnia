@@ -1,0 +1,86 @@
+{
+  "8128ec99-6f80-4679-8654-9dc030e4b38c - JUPITER - 01": {
+    "idPirotecnia": "JUPITER - 01",
+    "idDistribuidora": "8128ec99-6f80-4679-8654-9dc030e4b38c",
+    "precio": 120,
+    "precioConIva": 145,
+    "ClaseAbstracta": "Models.Producto"
+  },
+  "8128ec99-6f80-4679-8654-9dc030e4b38c - CIENFUEGOS - 001": {
+    "idPirotecnia": "CIENFUEGOS - 001",
+    "idDistribuidora": "8128ec99-6f80-4679-8654-9dc030e4b38c",
+    "precio": 125,
+    "precioConIva": 151,
+    "ClaseAbstracta": "Models.Producto"
+  },
+  "69afd42b-7ef3-4aeb-83c6-91d5433014ef - JUPITER - 01": {
+    "idPirotecnia": "JUPITER - 01",
+    "idDistribuidora": "69afd42b-7ef3-4aeb-83c6-91d5433014ef",
+    "precio": 202,
+    "precioConIva": 244,
+    "ClaseAbstracta": "Models.Producto"
+  },
+  "6cb15d1a-8678-498f-94a0-9445c66ae39c - PUNTO_AUSTRAL - 32": {
+    "idPirotecnia": "PUNTO_AUSTRAL - 32",
+    "idDistribuidora": "6cb15d1a-8678-498f-94a0-9445c66ae39c",
+    "precio": 200,
+    "precioConIva": 200,
+    "ClaseAbstracta": "Models.Producto"
+  },
+  "8128ec99-6f80-4679-8654-9dc030e4b38c - FUEGOLANDIA - 221": {
+    "idPirotecnia": "FUEGOLANDIA - 221",
+    "idDistribuidora": "8128ec99-6f80-4679-8654-9dc030e4b38c",
+    "precio": 1000000,
+    "precioConIva": 1000000,
+    "ClaseAbstracta": "Models.Producto"
+  },
+  "6cb15d1a-8678-498f-94a0-9445c66ae39c - FUEGOLANDIA - 221": {
+    "idPirotecnia": "FUEGOLANDIA - 221",
+    "idDistribuidora": "6cb15d1a-8678-498f-94a0-9445c66ae39c",
+    "precio": 100,
+    "precioConIva": 100,
+    "ClaseAbstracta": "Models.Producto"
+  },
+  "69afd42b-7ef3-4aeb-83c6-91d5433014ef - FUEGOLANDIA - 221": {
+    "idPirotecnia": "FUEGOLANDIA - 221",
+    "idDistribuidora": "69afd42b-7ef3-4aeb-83c6-91d5433014ef",
+    "precio": 100,
+    "precioConIva": 121,
+    "ClaseAbstracta": "Models.Producto"
+  },
+  "8128ec99-6f80-4679-8654-9dc030e4b38c - PUNTO_AUSTRAL - 32": {
+    "idPirotecnia": "PUNTO_AUSTRAL - 32",
+    "idDistribuidora": "8128ec99-6f80-4679-8654-9dc030e4b38c",
+    "precio": 20050,
+    "precioConIva": 20050,
+    "ClaseAbstracta": "Models.Producto"
+  },
+  "69afd42b-7ef3-4aeb-83c6-91d5433014ef - PUNTO_AUSTRAL - 32": {
+    "idPirotecnia": "PUNTO_AUSTRAL - 32",
+    "idDistribuidora": "69afd42b-7ef3-4aeb-83c6-91d5433014ef",
+    "precio": 300,
+    "precioConIva": 363,
+    "ClaseAbstracta": "Models.Producto"
+  },
+  "8128ec99-6f80-4679-8654-9dc030e4b38c - CELEBRATION - 250": {
+    "idPirotecnia": "CELEBRATION - 250",
+    "idDistribuidora": "8128ec99-6f80-4679-8654-9dc030e4b38c",
+    "precio": 400,
+    "precioConIva": 400,
+    "ClaseAbstracta": "Models.Producto"
+  },
+  "6cb15d1a-8678-498f-94a0-9445c66ae39c - CELEBRATION - 250": {
+    "idPirotecnia": "CELEBRATION - 250",
+    "idDistribuidora": "6cb15d1a-8678-498f-94a0-9445c66ae39c",
+    "precio": 400,
+    "precioConIva": 400,
+    "ClaseAbstracta": "Models.Producto"
+  },
+  "69afd42b-7ef3-4aeb-83c6-91d5433014ef - CELEBRATION - 250": {
+    "idPirotecnia": "CELEBRATION - 250",
+    "idDistribuidora": "69afd42b-7ef3-4aeb-83c6-91d5433014ef",
+    "precio": 400,
+    "precioConIva": 484,
+    "ClaseAbstracta": "Models.Producto"
+  }
+}
